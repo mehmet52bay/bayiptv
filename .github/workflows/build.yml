@@ -32,7 +32,15 @@ jobs:
           mkdir -p app/src/main/res/drawable
           mkdir -p gradle/wrapper
 
-          # 1. Root build.gradle
+          # 0. gradle.properties (Bellek ve AndroidX ayarları)
+          cat > gradle.properties << 'EOF'
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          android.enableJetifier=true
+          android.suppressUnsupportedCompileSdk=34
+          EOF
+
+          # 1. Root build.gradle (AGP sürümü 8.1.1'e yükseltildi)
           cat > build.gradle << 'EOF'
           buildscript {
               ext.kotlin_version = '1.9.0'
@@ -41,7 +49,7 @@ jobs:
                   mavenCentral()
               }
               dependencies {
-                  classpath 'com.android.tools.build:gradle:8.1.0'
+                  classpath 'com.android.tools.build:gradle:8.1.1'
                   classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
               }
           }
@@ -67,7 +75,7 @@ jobs:
           include ':app'
           EOF
 
-          # 3. app/build.gradle (Bağımlılıklar güncellendi, viewBinding eklendi)
+          # 3. app/build.gradle (compileSdk 34 ve bağımlılıklar)
           cat > app/build.gradle << 'EOF'
           plugins {
               id 'com.android.application'
@@ -109,11 +117,10 @@ jobs:
           }
           EOF
 
-          # 4. AndroidManifest.xml (package özniteliği eklendi)
+          # 4. AndroidManifest.xml (package tanımı kaldırıldı, namespace yeterli)
           cat > app/src/main/AndroidManifest.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-              package="com.bayiptv.app">
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <application
                   android:allowBackup="true"
@@ -386,19 +393,23 @@ jobs:
           </resources>
           EOF
 
-          # 11. Kotlin Ana Aktivite Kodu
+          # 11. Kotlin Ana Aktivite Kodu (ViewBinding ile)
           cat > app/src/main/java/com/bayiptv/app/MainActivity.kt << 'EOF'
           package com.bayiptv.app
 
           import android.os.Bundle
           import androidx.appcompat.app.AppCompatActivity
           import android.widget.Toast
+          import com.bayiptv.app.databinding.ActivityMainBinding
 
           class MainActivity : AppCompatActivity() {
+              private lateinit var binding: ActivityMainBinding
+
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
-                  setContentView(R.layout.activity_main)
-                  
+                  binding = ActivityMainBinding.inflate(layoutInflater)
+                  setContentView(binding.root)
+
                   Toast.makeText(this, "BAYIPTV Premium'a Hoş Geldiniz!", Toast.LENGTH_LONG).show()
               }
           }
@@ -409,7 +420,7 @@ jobs:
           chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
