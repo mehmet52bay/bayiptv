@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,7 +35,7 @@ jobs:
           mkdir -p app/src/main/res/drawable
           mkdir -p gradle/wrapper
 
-          # 0. gradle.properties (Bellek ve AndroidX ayarları)
+          # 0. gradle.properties
           cat > gradle.properties << 'EOF'
           org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
           android.useAndroidX=true
@@ -190,7 +193,7 @@ jobs:
           </shape>
           EOF
 
-          # 9. Ana Ekran Tasarımı
+          # 9. Ana Ekran Tasarımı (&amp; karakteri düzeltildi)
           cat > app/src/main/res/layout/activity_main.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -302,10 +305,11 @@ jobs:
                           </LinearLayout>
                       </GridLayout>
 
+                      <!-- HATA BURADAYDI: & yerine &amp; yazıldı -->
                       <TextView
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
-                          android:text="Film Kataloğu & EPG"
+                          android:text="Film Kataloğu &amp; EPG"
                           android:textColor="@color/neon_blue"
                           android:textSize="18sp"
                           android:textStyle="bold"
@@ -391,7 +395,7 @@ jobs:
           </resources>
           EOF
 
-          # 11. Kotlin Ana Aktivite Kodu (ViewBinding)
+          # 11. Kotlin Ana Aktivite Kodu
           cat > app/src/main/java/com/bayiptv/app/MainActivity.kt << 'EOF'
           package com.bayiptv.app
 
@@ -413,15 +417,18 @@ jobs:
           }
           EOF
 
-          # 12. Gradle Wrapper İndirme ve Çalıştırma İzni
+          # 12. Gradle Wrapper
           gradle wrapper --gradle-version 8.2
           chmod +x gradlew
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - name: Create Release and Upload APK
+        uses: softprops/action-gh-release@v1
         with:
-          name: BAYIPTV-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          tag_name: v1.0.${{ github.run_number }}
+          name: BAYIPTV APK v1.0.${{ github.run_number }}
+          files: app/build/outputs/apk/debug/app-debug.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
