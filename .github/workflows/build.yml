@@ -193,7 +193,7 @@ jobs:
           </shape>
           EOF
 
-          # 9. Ana Ekran Tasarımı (&amp; karakteri düzeltildi)
+          # 9. Ana Ekran Tasarımı (Tıklanabilir alanlara ID eklendi)
           cat > app/src/main/res/layout/activity_main.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -242,12 +242,17 @@ jobs:
                       android:orientation="vertical"
                       android:padding="16dp">
 
+                      <!-- Banner Tıklaması -->
                       <androidx.cardview.widget.CardView
+                          android:id="@+id/bannerCard"
                           android:layout_width="match_parent"
                           android:layout_height="180dp"
                           android:layout_marginBottom="16dp"
                           app:cardCornerRadius="16dp"
-                          app:cardBackgroundColor="#2A1A4A">
+                          app:cardBackgroundColor="#2A1A4A"
+                          android:clickable="true"
+                          android:focusable="true"
+                          android:foreground="?attr/selectableItemBackground">
                           <LinearLayout
                               android:layout_width="match_parent"
                               android:layout_height="match_parent"
@@ -278,6 +283,7 @@ jobs:
                           android:textStyle="bold"
                           android:layout_marginBottom="8dp"/>
 
+                      <!-- Kategori Butonları (ID eklendi) -->
                       <GridLayout
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
@@ -285,27 +291,26 @@ jobs:
                           android:rowCount="2"
                           android:layout_marginBottom="16dp">
 
-                          <LinearLayout style="@style/MenuItemStyle">
+                          <LinearLayout android:id="@+id/menuCanliTV" style="@style/MenuItemStyle" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
                               <TextView android:text="Canlı TV" style="@style/MenuItemText"/>
                           </LinearLayout>
-                          <LinearLayout style="@style/MenuItemStyle">
+                          <LinearLayout android:id="@+id/menuFilmler" style="@style/MenuItemStyle" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
                               <TextView android:text="Filmler" style="@style/MenuItemText"/>
                           </LinearLayout>
-                          <LinearLayout style="@style/MenuItemStyle">
+                          <LinearLayout android:id="@+id/menuDiziler" style="@style/MenuItemStyle" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
                               <TextView android:text="Diziler" style="@style/MenuItemText"/>
                           </LinearLayout>
-                          <LinearLayout style="@style/MenuItemStyle">
+                          <LinearLayout android:id="@+id/menuFavoriler" style="@style/MenuItemStyle" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
                               <TextView android:text="Favoriler" style="@style/MenuItemText"/>
                           </LinearLayout>
-                          <LinearLayout style="@style/MenuItemStyle">
+                          <LinearLayout android:id="@+id/menuGecmis" style="@style/MenuItemStyle" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
                               <TextView android:text="Geçmiş" style="@style/MenuItemText"/>
                           </LinearLayout>
-                          <LinearLayout style="@style/MenuItemStyle">
+                          <LinearLayout android:id="@+id/menuKatalog" style="@style/MenuItemStyle" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
                               <TextView android:text="Katalog" style="@style/MenuItemText"/>
                           </LinearLayout>
                       </GridLayout>
 
-                      <!-- HATA BURADAYDI: & yerine &amp; yazıldı -->
                       <TextView
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
@@ -315,18 +320,24 @@ jobs:
                           android:textStyle="bold"
                           android:layout_marginBottom="8dp"/>
 
+                      <!-- Film Kataloğu Butonu -->
                       <TextView
+                          android:id="@+id/btnFilmKatalogu"
                           android:layout_width="match_parent"
                           android:layout_height="80dp"
                           android:background="@drawable/bg_btn_neon"
                           android:gravity="center"
                           android:text="Film Kataloğu"
                           android:textColor="@color/text_white"
-                          android:layout_marginBottom="10dp"/>
+                          android:layout_marginBottom="10dp"
+                          android:clickable="true"
+                          android:focusable="true"
+                          android:foreground="?attr/selectableItemBackground"/>
 
                   </LinearLayout>
               </androidx.core.widget.NestedScrollView>
 
+              <!-- Alt Menü (ID eklendi) -->
               <LinearLayout
                   android:id="@+id/bottomNav"
                   android:layout_width="match_parent"
@@ -337,37 +348,53 @@ jobs:
                   app:layout_constraintBottom_toBottomOf="parent">
 
                   <TextView
+                      android:id="@+id/navAnaSayfa"
                       android:layout_width="0dp"
-                      android:layout_height="wrap_content"
+                      android:layout_height="match_parent"
                       android:layout_weight="1"
                       android:gravity="center"
                       android:text="Ana Sayfa"
                       android:textColor="@color/neon_purple"
-                      android:textSize="12sp" />
+                      android:textSize="12sp"
+                      android:clickable="true"
+                      android:focusable="true"
+                      android:foreground="?attr/selectableItemBackground"/>
                   <TextView
+                      android:id="@+id/navCanliTV"
                       android:layout_width="0dp"
-                      android:layout_height="wrap_content"
+                      android:layout_height="match_parent"
                       android:layout_weight="1"
                       android:gravity="center"
                       android:text="Canlı TV"
                       android:textColor="@color/text_gray"
-                      android:textSize="12sp" />
+                      android:textSize="12sp"
+                      android:clickable="true"
+                      android:focusable="true"
+                      android:foreground="?attr/selectableItemBackground"/>
                   <TextView
+                      android:id="@+id/navKatalog"
                       android:layout_width="0dp"
-                      android:layout_height="wrap_content"
+                      android:layout_height="match_parent"
                       android:layout_weight="1"
                       android:gravity="center"
                       android:text="Katalog"
                       android:textColor="@color/text_gray"
-                      android:textSize="12sp" />
+                      android:textSize="12sp"
+                      android:clickable="true"
+                      android:focusable="true"
+                      android:foreground="?attr/selectableItemBackground"/>
                   <TextView
+                      android:id="@+id/navAyarlar"
                       android:layout_width="0dp"
-                      android:layout_height="wrap_content"
+                      android:layout_height="match_parent"
                       android:layout_weight="1"
                       android:gravity="center"
                       android:text="Ayarlar"
                       android:textColor="@color/text_gray"
-                      android:textSize="12sp" />
+                      android:textSize="12sp"
+                      android:clickable="true"
+                      android:focusable="true"
+                      android:foreground="?attr/selectableItemBackground"/>
               </LinearLayout>
 
           </androidx.constraintlayout.widget.ConstraintLayout>
@@ -395,7 +422,7 @@ jobs:
           </resources>
           EOF
 
-          # 11. Kotlin Ana Aktivite Kodu
+          # 11. Kotlin Ana Aktivite Kodu (TIKLAMA OLAYLARI EKLENDİ)
           cat > app/src/main/java/com/bayiptv/app/MainActivity.kt << 'EOF'
           package com.bayiptv.app
 
@@ -412,7 +439,31 @@ jobs:
                   binding = ActivityMainBinding.inflate(layoutInflater)
                   setContentView(binding.root)
 
+                  // Uygulama açılış mesajı
                   Toast.makeText(this, "BAYIPTV Premium'a Hoş Geldiniz!", Toast.LENGTH_LONG).show()
+
+                  // --- ANA MENÜ TIKLAMALARI ---
+                  binding.bannerCard.setOnClickListener {
+                      showToast("Premium IPTV İçeriğine Yönlendiriliyorsunuz...")
+                  }
+                  binding.menuCanliTV.setOnClickListener { showToast("Canlı TV Menüsü Açılıyor...") }
+                  binding.menuFilmler.setOnClickListener { showToast("Filmler Menüsü Açılıyor...") }
+                  binding.menuDiziler.setOnClickListener { showToast("Diziler Menüsü Açılıyor...") }
+                  binding.menuFavoriler.setOnClickListener { showToast("Favoriler Menüsü Açılıyor...") }
+                  binding.menuGecmis.setOnClickListener { showToast("İzleme Geçmişi Açılıyor...") }
+                  binding.menuKatalog.setOnClickListener { showToast("Katalog Menüsü Açılıyor...") }
+                  binding.btnFilmKatalogu.setOnClickListener { showToast("Film Kataloğu ve EPG Yükleniyor...") }
+
+                  // --- ALT MENÜ TIKLAMALARI ---
+                  binding.navAnaSayfa.setOnClickListener { showToast("Zaten Ana Sayfadasınız.") }
+                  binding.navCanliTV.setOnClickListener { showToast("Alt Menü: Canlı TV'ye geçiliyor...") }
+                  binding.navKatalog.setOnClickListener { showToast("Alt Menü: Katalog'a geçiliyor...") }
+                  binding.navAyarlar.setOnClickListener { showToast("Alt Menü: Ayarlar Açılıyor...") }
+              }
+
+              // Kısa mesaj gösterme yardımcı fonksiyonu
+              private fun showToast(message: String) {
+                  Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
               }
           }
           EOF
@@ -424,8 +475,24 @@ jobs:
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace
 
+      - name: Commit and Push Generated Files
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Auto-generated project files by GitHub Actions" || echo "No changes to commit"
+          git push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BAYIPTV-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+
       - name: Create Release and Upload APK
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: BAYIPTV APK v1.0.${{ github.run_number }}
