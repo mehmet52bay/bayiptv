@@ -32,7 +32,7 @@ jobs:
           mkdir -p app/src/main/res/drawable
           mkdir -p gradle/wrapper
 
-          # 1. Root build.gradle (Depo tanımları kaldırıldı)
+          # 1. Root build.gradle
           cat > build.gradle << 'EOF'
           buildscript {
               ext.kotlin_version = '1.9.0'
@@ -45,10 +45,9 @@ jobs:
                   classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
               }
           }
-          // allprojects bloğu kaldırıldı. Depolar settings.gradle'da tanımlanmalı.
           EOF
 
-          # 2. settings.gradle (Depo tanımları burada)
+          # 2. settings.gradle
           cat > settings.gradle << 'EOF'
           pluginManagement {
               repositories {
@@ -68,7 +67,7 @@ jobs:
           include ':app'
           EOF
 
-          # 3. app/build.gradle
+          # 3. app/build.gradle (Bağımlılıklar güncellendi, viewBinding eklendi)
           cat > app/build.gradle << 'EOF'
           plugins {
               id 'com.android.application'
@@ -83,6 +82,9 @@ jobs:
                   targetSdk 34
                   versionCode 1
                   versionName "1.0"
+              }
+              buildFeatures {
+                  viewBinding true
               }
               buildTypes {
                   release {
@@ -103,13 +105,15 @@ jobs:
               implementation 'androidx.appcompat:appcompat:1.6.1'
               implementation 'com.google.android.material:material:1.11.0'
               implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+              implementation 'androidx.cardview:cardview:1.0.0'
           }
           EOF
 
-          # 4. AndroidManifest.xml
+          # 4. AndroidManifest.xml (package özniteliği eklendi)
           cat > app/src/main/AndroidManifest.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+              package="com.bayiptv.app">
               <uses-permission android:name="android.permission.INTERNET" />
               <application
                   android:allowBackup="true"
