@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "com.bayiptv.app-merged_res-31:/drawable_bg_gradient.xml.flat",
+        "source": "com.bayiptv.app-main-33:/drawable/bg_gradient.xml"
+    },
+    {
+        "merged": "com.bayiptv.app-merged_res-31:/layout_activity_main.xml.flat",
+        "source": "com.bayiptv.app-main-33:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.bayiptv.app-merged_res-31:/drawable_bg_btn_neon.xml.flat",
+        "source": "com.bayiptv.app-main-33:/drawable/bg_btn_neon.xml"
+    }
+]

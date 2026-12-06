@@ -1,0 +1,29 @@
+R_DEF: Internal format may change without notice
+local
+color bg_card
+color bg_dark
+color neon_blue
+color neon_purple
+color orange_accent
+color text_gray
+color text_white
+drawable bg_btn_neon
+drawable bg_gradient
+id bannerCard
+id bottomNav
+id btnFilmKatalogu
+id menuCanliTV
+id menuDiziler
+id menuFavoriler
+id menuFilmler
+id menuGecmis
+id menuKatalog
+id navAnaSayfa
+id navAyarlar
+id navCanliTV
+id navKatalog
+id topBar
+layout activity_main
+style MenuItemStyle
+style MenuItemText
+style Theme.BAYIPTV
