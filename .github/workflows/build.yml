@@ -1,4 +1,3 @@
-
 name: Build BAYIPTV APK
 
 on:
@@ -33,7 +32,7 @@ jobs:
           mkdir -p app/src/main/res/drawable
           mkdir -p gradle/wrapper
 
-          # 1. Root build.gradle
+          # 1. Root build.gradle (Depo tanımları kaldırıldı)
           cat > build.gradle << 'EOF'
           buildscript {
               ext.kotlin_version = '1.9.0'
@@ -46,15 +45,10 @@ jobs:
                   classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
               }
           }
-          allprojects {
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-          }
+          // allprojects bloğu kaldırıldı. Depolar settings.gradle'da tanımlanmalı.
           EOF
 
-          # 2. settings.gradle
+          # 2. settings.gradle (Depo tanımları burada)
           cat > settings.gradle << 'EOF'
           pluginManagement {
               repositories {
@@ -112,7 +106,7 @@ jobs:
           }
           EOF
 
-          # 4. AndroidManifest.xml (Hata veren kısım düzeltildi)
+          # 4. AndroidManifest.xml
           cat > app/src/main/AndroidManifest.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
@@ -136,7 +130,7 @@ jobs:
           </manifest>
           EOF
 
-          # 5. Renkler (Görseldeki Neon Teması)
+          # 5. Renkler
           cat > app/src/main/res/values/colors.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
@@ -164,7 +158,7 @@ jobs:
           </resources>
           EOF
 
-          # 7. Arkaplan Çizimi (Neon Gradient)
+          # 7. Arkaplan Çizimi
           cat > app/src/main/res/drawable/bg_gradient.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android">
@@ -177,7 +171,7 @@ jobs:
           </shape>
           EOF
 
-          # 8. Buton Çizimi (Neon Kenarlıklı)
+          # 8. Buton Çizimi
           cat > app/src/main/res/drawable/bg_btn_neon.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <shape xmlns:android="http://schemas.android.com/apk/res/android">
@@ -187,7 +181,7 @@ jobs:
           </shape>
           EOF
 
-          # 9. Ana Ekran Tasarımı (activity_main.xml)
+          # 9. Ana Ekran Tasarımı
           cat > app/src/main/res/layout/activity_main.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -196,7 +190,6 @@ jobs:
               android:layout_height="match_parent"
               android:background="@drawable/bg_gradient">
 
-              <!-- Üst Bar (BAYIPTV Logo Alanı) -->
               <LinearLayout
                   android:id="@+id/topBar"
                   android:layout_width="match_parent"
@@ -223,7 +216,6 @@ jobs:
                       android:textSize="12sp" />
               </LinearLayout>
 
-              <!-- Ana Menü (Görseldeki 1-10 Numaralı Alanlar) -->
               <androidx.core.widget.NestedScrollView
                   android:layout_width="match_parent"
                   android:layout_height="0dp"
@@ -238,7 +230,6 @@ jobs:
                       android:orientation="vertical"
                       android:padding="16dp">
 
-                      <!-- 1. Ana Sayfa (Premium IPTV Keyfi) -->
                       <androidx.cardview.widget.CardView
                           android:layout_width="match_parent"
                           android:layout_height="180dp"
@@ -266,7 +257,6 @@ jobs:
                           </LinearLayout>
                       </androidx.cardview.widget.CardView>
 
-                      <!-- 2. Canlı TV ve Kategoriler (Grid Görünümü) -->
                       <TextView
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
@@ -283,33 +273,26 @@ jobs:
                           android:rowCount="2"
                           android:layout_marginBottom="16dp">
 
-                          <!-- Canlı TV -->
                           <LinearLayout style="@style/MenuItemStyle">
                               <TextView android:text="Canlı TV" style="@style/MenuItemText"/>
                           </LinearLayout>
-                          <!-- Filmler -->
                           <LinearLayout style="@style/MenuItemStyle">
                               <TextView android:text="Filmler" style="@style/MenuItemText"/>
                           </LinearLayout>
-                          <!-- Diziler -->
                           <LinearLayout style="@style/MenuItemStyle">
                               <TextView android:text="Diziler" style="@style/MenuItemText"/>
                           </LinearLayout>
-                          <!-- Favoriler -->
                           <LinearLayout style="@style/MenuItemStyle">
                               <TextView android:text="Favoriler" style="@style/MenuItemText"/>
                           </LinearLayout>
-                          <!-- İzleme Geçmişi -->
                           <LinearLayout style="@style/MenuItemStyle">
                               <TextView android:text="Geçmiş" style="@style/MenuItemText"/>
                           </LinearLayout>
-                          <!-- Katalog -->
                           <LinearLayout style="@style/MenuItemStyle">
                               <TextView android:text="Katalog" style="@style/MenuItemText"/>
                           </LinearLayout>
                       </GridLayout>
 
-                      <!-- EPG ve Film Kataloğu Başlıkları -->
                       <TextView
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
@@ -331,7 +314,6 @@ jobs:
                   </LinearLayout>
               </androidx.core.widget.NestedScrollView>
 
-              <!-- Alt Navigasyon Çubuğu -->
               <LinearLayout
                   android:id="@+id/bottomNav"
                   android:layout_width="match_parent"
@@ -378,7 +360,7 @@ jobs:
           </androidx.constraintlayout.widget.ConstraintLayout>
           EOF
 
-          # 10. Ekstra Stiller (styles.xml)
+          # 10. Stiller
           cat > app/src/main/res/values/styles.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
@@ -400,7 +382,7 @@ jobs:
           </resources>
           EOF
 
-          # 11. Kotlin Ana Aktivite Kodu (MainActivity.kt)
+          # 11. Kotlin Ana Aktivite Kodu
           cat > app/src/main/java/com/bayiptv/app/MainActivity.kt << 'EOF'
           package com.bayiptv.app
 
@@ -413,13 +395,12 @@ jobs:
                   super.onCreate(savedInstanceState)
                   setContentView(R.layout.activity_main)
                   
-                  // Uygulama açıldığında hoş geldin mesajı
                   Toast.makeText(this, "BAYIPTV Premium'a Hoş Geldiniz!", Toast.LENGTH_LONG).show()
               }
           }
           EOF
 
-          # 12. Gradle Wrapper İndirme ve Çalıştırma İzni
+          # 12. Gradle Wrapper
           gradle wrapper --gradle-version 8.2
           chmod +x gradlew
 
