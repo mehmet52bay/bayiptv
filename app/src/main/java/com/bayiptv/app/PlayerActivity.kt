@@ -18,23 +18,27 @@ class PlayerActivity : AppCompatActivity() {
             finish()
             return
         }
+
         title = intent.getStringExtra(EXTRA_TITLE).orEmpty().ifBlank { "BAYIPTV Oynatıcı" }
         val view = PlayerView(this).apply {
             setBackgroundColor(0xFF080B14.toInt())
             keepScreenOn = true
         }
         setContentView(view)
-        player = ExoPlayer.Builder(this).build().also { exo ->
-            view.player = exo
-            exo.setMediaItem(MediaItem.fromUri(streamUrl))
-            exo.prepare()
-            exo.playWhenReady = true
-            exo.addListener(object : Player.Listener {
-                override fun onPlayerError(error: PlaybackException) {
-                    view.announceForAccessibility("Yayın oynatılamadı. Liste adresini ve yayın erişimini kontrol edin.")
-                }
-            })
-        }
+
+        val exoPlayer = ExoPlayer.Builder(this).build()
+        player = exoPlayer
+        view.player = exoPlayer
+        exoPlayer.addListener(object : Player.Listener {
+            override fun onPlayerError(error: PlaybackException) {
+                view.announceForAccessibility(
+                    "Yayın oynatılamadı. Liste adresini ve yayın erişimini kontrol edin."
+                )
+            }
+        })
+        exoPlayer.setMediaItem(MediaItem.fromUri(streamUrl))
+        exoPlayer.prepare()
+        exoPlayer.playWhenReady = true
     }
 
     override fun onStop() {
