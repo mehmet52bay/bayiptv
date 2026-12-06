@@ -1,1 +1,433 @@
 
+name: Build BAYIPTV APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.2'
+
+      - name: Generate Project Structure and Files
+        run: |
+          # Dizinleri oluştur
+          mkdir -p app/src/main/java/com/bayiptv/app
+          mkdir -p app/src/main/res/layout
+          mkdir -p app/src/main/res/values
+          mkdir -p app/src/main/res/drawable
+          mkdir -p gradle/wrapper
+
+          # 1. Root build.gradle
+          cat > build.gradle << 'EOF'
+          buildscript {
+              ext.kotlin_version = '1.9.0'
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+              dependencies {
+                  classpath 'com.android.tools.build:gradle:8.1.0'
+                  classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+              }
+          }
+          allprojects {
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          EOF
+
+          # 2. settings.gradle
+          cat > settings.gradle << 'EOF'
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "BAYIPTV"
+          include ':app'
+          EOF
+
+          # 3. app/build.gradle
+          cat > app/build.gradle << 'EOF'
+          plugins {
+              id 'com.android.application'
+              id 'org.jetbrains.kotlin.android'
+          }
+          android {
+              namespace 'com.bayiptv.app'
+              compileSdk 34
+              defaultConfig {
+                  applicationId "com.bayiptv.app"
+                  minSdk 21
+                  targetSdk 34
+                  versionCode 1
+                  versionName "1.0"
+              }
+              buildTypes {
+                  release {
+                      minifyEnabled false
+                      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+                  }
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = '17'
+              }
+          }
+          dependencies {
+              implementation 'androidx.core:core-ktx:1.12.0'
+              implementation 'androidx.appcompat:appcompat:1.6.1'
+              implementation 'com.google.android.material:material:1.11.0'
+              implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+          }
+          EOF
+
+          # 4. AndroidManifest.xml (Hata veren kısım düzeltildi)
+          cat > app/src/main/AndroidManifest.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application
+                  android:allowBackup="true"
+                  android:icon="@mipmap/ic_launcher"
+                  android:label="BAYIPTV"
+                  android:roundIcon="@mipmap/ic_launcher_round"
+                  android:supportsRtl="true"
+                  android:theme="@style/Theme.BAYIPTV">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          # 5. Renkler (Görseldeki Neon Teması)
+          cat > app/src/main/res/values/colors.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="bg_dark">#0A0A1A</color>
+              <color name="bg_card">#15152A</color>
+              <color name="neon_purple">#8A2BE2</color>
+              <color name="neon_blue">#00FFFF</color>
+              <color name="text_white">#FFFFFF</color>
+              <color name="text_gray">#B0B0C0</color>
+              <color name="orange_accent">#FF5722</color>
+          </resources>
+          EOF
+
+          # 6. Temalar
+          cat > app/src/main/res/values/themes.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="Theme.BAYIPTV" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+                  <item name="colorPrimary">@color/neon_purple</item>
+                  <item name="colorPrimaryVariant">@color/neon_blue</item>
+                  <item name="colorOnPrimary">@color/text_white</item>
+                  <item name="android:windowBackground">@color/bg_dark</item>
+                  <item name="android:statusBarColor">@color/bg_dark</item>
+              </style>
+          </resources>
+          EOF
+
+          # 7. Arkaplan Çizimi (Neon Gradient)
+          cat > app/src/main/res/drawable/bg_gradient.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android">
+              <gradient
+                  android:angle="45"
+                  android:startColor="#0A0A1A"
+                  android:centerColor="#1A0A2A"
+                  android:endColor="#0A0A1A"
+                  android:type="linear" />
+          </shape>
+          EOF
+
+          # 8. Buton Çizimi (Neon Kenarlıklı)
+          cat > app/src/main/res/drawable/bg_btn_neon.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android">
+              <solid android:color="#1A1A3A"/>
+              <stroke android:width="2dp" android:color="@color/neon_purple"/>
+              <corners android:radius="12dp"/>
+          </shape>
+          EOF
+
+          # 9. Ana Ekran Tasarımı (activity_main.xml)
+          cat > app/src/main/res/layout/activity_main.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="@drawable/bg_gradient">
+
+              <!-- Üst Bar (BAYIPTV Logo Alanı) -->
+              <LinearLayout
+                  android:id="@+id/topBar"
+                  android:layout_width="match_parent"
+                  android:layout_height="60dp"
+                  android:orientation="horizontal"
+                  android:gravity="center_vertical"
+                  android:padding="16dp"
+                  app:layout_constraintTop_toTopOf="parent">
+
+                  <TextView
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:text="BAYIPTV"
+                      android:textColor="@color/neon_blue"
+                      android:textSize="24sp"
+                      android:textStyle="bold" />
+                  
+                  <TextView
+                      android:layout_width="wrap_content"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="8dp"
+                      android:text="Premium IPTV"
+                      android:textColor="@color/text_white"
+                      android:textSize="12sp" />
+              </LinearLayout>
+
+              <!-- Ana Menü (Görseldeki 1-10 Numaralı Alanlar) -->
+              <androidx.core.widget.NestedScrollView
+                  android:layout_width="match_parent"
+                  android:layout_height="0dp"
+                  android:layout_marginTop="10dp"
+                  android:layout_marginBottom="60dp"
+                  app:layout_constraintTop_toBottomOf="@id/topBar"
+                  app:layout_constraintBottom_toTopOf="@id/bottomNav">
+
+                  <LinearLayout
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:orientation="vertical"
+                      android:padding="16dp">
+
+                      <!-- 1. Ana Sayfa (Premium IPTV Keyfi) -->
+                      <androidx.cardview.widget.CardView
+                          android:layout_width="match_parent"
+                          android:layout_height="180dp"
+                          android:layout_marginBottom="16dp"
+                          app:cardCornerRadius="16dp"
+                          app:cardBackgroundColor="#2A1A4A">
+                          <LinearLayout
+                              android:layout_width="match_parent"
+                              android:layout_height="match_parent"
+                              android:padding="16dp"
+                              android:orientation="vertical"
+                              android:gravity="bottom">
+                              <TextView
+                                  android:layout_width="wrap_content"
+                                  android:layout_height="wrap_content"
+                                  android:text="Premium\nIPTV Keyfi"
+                                  android:textColor="@color/text_white"
+                                  android:textSize="28sp"
+                                  android:textStyle="bold" />
+                              <TextView
+                                  android:layout_width="wrap_content"
+                                  android:layout_height="wrap_content"
+                                  android:text="Sınırsız Eğlence..."
+                                  android:textColor="@color/text_gray" />
+                          </LinearLayout>
+                      </androidx.cardview.widget.CardView>
+
+                      <!-- 2. Canlı TV ve Kategoriler (Grid Görünümü) -->
+                      <TextView
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:text="Kategoriler"
+                          android:textColor="@color/neon_blue"
+                          android:textSize="18sp"
+                          android:textStyle="bold"
+                          android:layout_marginBottom="8dp"/>
+
+                      <GridLayout
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:columnCount="3"
+                          android:rowCount="2"
+                          android:layout_marginBottom="16dp">
+
+                          <!-- Canlı TV -->
+                          <LinearLayout style="@style/MenuItemStyle">
+                              <TextView android:text="Canlı TV" style="@style/MenuItemText"/>
+                          </LinearLayout>
+                          <!-- Filmler -->
+                          <LinearLayout style="@style/MenuItemStyle">
+                              <TextView android:text="Filmler" style="@style/MenuItemText"/>
+                          </LinearLayout>
+                          <!-- Diziler -->
+                          <LinearLayout style="@style/MenuItemStyle">
+                              <TextView android:text="Diziler" style="@style/MenuItemText"/>
+                          </LinearLayout>
+                          <!-- Favoriler -->
+                          <LinearLayout style="@style/MenuItemStyle">
+                              <TextView android:text="Favoriler" style="@style/MenuItemText"/>
+                          </LinearLayout>
+                          <!-- İzleme Geçmişi -->
+                          <LinearLayout style="@style/MenuItemStyle">
+                              <TextView android:text="Geçmiş" style="@style/MenuItemText"/>
+                          </LinearLayout>
+                          <!-- Katalog -->
+                          <LinearLayout style="@style/MenuItemStyle">
+                              <TextView android:text="Katalog" style="@style/MenuItemText"/>
+                          </LinearLayout>
+                      </GridLayout>
+
+                      <!-- EPG ve Film Kataloğu Başlıkları -->
+                      <TextView
+                          android:layout_width="match_parent"
+                          android:layout_height="wrap_content"
+                          android:text="Film Kataloğu & EPG"
+                          android:textColor="@color/neon_blue"
+                          android:textSize="18sp"
+                          android:textStyle="bold"
+                          android:layout_marginBottom="8dp"/>
+
+                      <TextView
+                          android:layout_width="match_parent"
+                          android:layout_height="80dp"
+                          android:background="@drawable/bg_btn_neon"
+                          android:gravity="center"
+                          android:text="Film Kataloğu"
+                          android:textColor="@color/text_white"
+                          android:layout_marginBottom="10dp"/>
+
+                  </LinearLayout>
+              </androidx.core.widget.NestedScrollView>
+
+              <!-- Alt Navigasyon Çubuğu -->
+              <LinearLayout
+                  android:id="@+id/bottomNav"
+                  android:layout_width="match_parent"
+                  android:layout_height="60dp"
+                  android:background="#15152A"
+                  android:orientation="horizontal"
+                  android:gravity="center"
+                  app:layout_constraintBottom_toBottomOf="parent">
+
+                  <TextView
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:gravity="center"
+                      android:text="Ana Sayfa"
+                      android:textColor="@color/neon_purple"
+                      android:textSize="12sp" />
+                  <TextView
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:gravity="center"
+                      android:text="Canlı TV"
+                      android:textColor="@color/text_gray"
+                      android:textSize="12sp" />
+                  <TextView
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:gravity="center"
+                      android:text="Katalog"
+                      android:textColor="@color/text_gray"
+                      android:textSize="12sp" />
+                  <TextView
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      android:gravity="center"
+                      android:text="Ayarlar"
+                      android:textColor="@color/text_gray"
+                      android:textSize="12sp" />
+              </LinearLayout>
+
+          </androidx.constraintlayout.widget.ConstraintLayout>
+          EOF
+
+          # 10. Ekstra Stiller (styles.xml)
+          cat > app/src/main/res/values/styles.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="MenuItemStyle">
+                  <item name="android:layout_width">0dp</item>
+                  <item name="android:layout_height">80dp</item>
+                  <item name="android:layout_columnWeight">1</item>
+                  <item name="android:layout_margin">4dp</item>
+                  <item name="android:background">@drawable/bg_btn_neon</item>
+                  <item name="android:gravity">center</item>
+                  <item name="android:orientation">vertical</item>
+              </style>
+              <style name="MenuItemText">
+                  <item name="android:layout_width">wrap_content</item>
+                  <item name="android:layout_height">wrap_content</item>
+                  <item name="android:textColor">@color/text_white</item>
+                  <item name="android:textSize">14sp</item>
+              </style>
+          </resources>
+          EOF
+
+          # 11. Kotlin Ana Aktivite Kodu (MainActivity.kt)
+          cat > app/src/main/java/com/bayiptv/app/MainActivity.kt << 'EOF'
+          package com.bayiptv.app
+
+          import android.os.Bundle
+          import androidx.appcompat.app.AppCompatActivity
+          import android.widget.Toast
+
+          class MainActivity : AppCompatActivity() {
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  setContentView(R.layout.activity_main)
+                  
+                  // Uygulama açıldığında hoş geldin mesajı
+                  Toast.makeText(this, "BAYIPTV Premium'a Hoş Geldiniz!", Toast.LENGTH_LONG).show()
+              }
+          }
+          EOF
+
+          # 12. Gradle Wrapper İndirme ve Çalıştırma İzni
+          gradle wrapper --gradle-version 8.2
+          chmod +x gradlew
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BAYIPTV-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
