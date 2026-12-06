@@ -40,7 +40,7 @@ jobs:
           android.suppressUnsupportedCompileSdk=34
           EOF
 
-          # 1. Root build.gradle (AGP sürümü 8.1.1'e yükseltildi)
+          # 1. Root build.gradle
           cat > build.gradle << 'EOF'
           buildscript {
               ext.kotlin_version = '1.9.0'
@@ -75,7 +75,7 @@ jobs:
           include ':app'
           EOF
 
-          # 3. app/build.gradle (compileSdk 34 ve bağımlılıklar)
+          # 3. app/build.gradle
           cat > app/build.gradle << 'EOF'
           plugins {
               id 'com.android.application'
@@ -117,16 +117,14 @@ jobs:
           }
           EOF
 
-          # 4. AndroidManifest.xml (package tanımı kaldırıldı, namespace yeterli)
+          # 4. AndroidManifest.xml
           cat > app/src/main/AndroidManifest.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <application
                   android:allowBackup="true"
-                  android:icon="@mipmap/ic_launcher"
                   android:label="BAYIPTV"
-                  android:roundIcon="@mipmap/ic_launcher_round"
                   android:supportsRtl="true"
                   android:theme="@style/Theme.BAYIPTV">
                   <activity
@@ -393,7 +391,7 @@ jobs:
           </resources>
           EOF
 
-          # 11. Kotlin Ana Aktivite Kodu (ViewBinding ile)
+          # 11. Kotlin Ana Aktivite Kodu (ViewBinding)
           cat > app/src/main/java/com/bayiptv/app/MainActivity.kt << 'EOF'
           package com.bayiptv.app
 
@@ -415,7 +413,7 @@ jobs:
           }
           EOF
 
-          # 12. Gradle Wrapper
+          # 12. Gradle Wrapper İndirme ve Çalıştırma İzni
           gradle wrapper --gradle-version 8.2
           chmod +x gradlew
 
