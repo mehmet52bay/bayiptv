@@ -41,3 +41,11 @@ P2: bulk code creation/export, per-code usage history, Chromecast, themes
 - Android: sends `&model=` (manufacturer + model) with activation.
 - Verified: backend/tests/panel_check.py (34 checks, cleans up after itself, leaves test users as member); UI by screenshot; Android build + 32 tests. Real user mehmet52bay@gmail.com signed in on preview and is admin.
 - Note: panel_check.py makes >20 activate calls per two runs -> wait 60s between runs (throttle).
+
+## Added (2026-12, iteration 4) – panel page on GitHub Pages, server self-hosted (user choice)
+- frontend: Vite `base` from PANEL_BASE, router basename + Clerk paths use BASE, absolute Clerk proxy URL. `.github/workflows/panel.yml` builds and deploys to GitHub Pages (needs repo variable BAYIPTV_PANEL_API = https server URL, Pages source = GitHub Actions; copies index.html to 404.html for deep links).
+- build.yml: activation URL falls back to `${BAYIPTV_PANEL_API}/api/activate`.
+- backend: Dockerfile, requirements-selfhost.txt, .env.example; clerk_auth.py honours CLERK_PROXY=off.
+- Verified: subpath build served like Pages (/bayiptv/, 404 fallback) on another origin against preview backend: redirect to sign-in, ticket sign-in, codes, users, deep-link reload. Backend boots from requirements-selfhost.txt in a clean venv. Preview (base "/") unchanged.
+- NOT verified: real GitHub Pages deploy, Docker image build, user's own Clerk account/keys, own hosting. Emergent-managed login does not carry over to self-hosting.
+- User wants "bayiptv" in URL -> repo must be renamed to `bayiptv` (currently bayiptv-compose).

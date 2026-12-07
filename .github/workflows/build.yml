@@ -12,7 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      BAYIPTV_ACTIVATION_URL: ${{ vars.BAYIPTV_ACTIVATION_URL }}
+      BAYIPTV_ACTIVATION_URL: ${{ vars.BAYIPTV_ACTIVATION_URL || (vars.BAYIPTV_PANEL_API && format('{0}/api/activate', vars.BAYIPTV_PANEL_API)) || '' }}
       KEYSTORE_BASE64: ${{ secrets.BAYIPTV_KEYSTORE_BASE64 }}
       BAYIPTV_KEYSTORE_PASSWORD: ${{ secrets.BAYIPTV_KEYSTORE_PASSWORD }}
       BAYIPTV_KEY_ALIAS: ${{ secrets.BAYIPTV_KEY_ALIAS }}

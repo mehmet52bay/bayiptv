@@ -10,6 +10,8 @@ const appearance = {
 };
 
 const BACKEND_URL = import.meta.env.REACT_APP_BACKEND_URL;
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+const inApp = (to) => (BASE && to.startsWith(BASE) ? to.slice(BASE.length) || "/" : to);
 
 // Starts Clerk from the backend's runtime config, so deploy's live keys need no rebuild.
 // Must render inside <BrowserRouter> (see step 3) so Clerk navigates without reloading.
@@ -40,15 +42,15 @@ export default function ClerkAuthProvider({ children }) {
   return (
     <ClerkProvider
       publishableKey={config.publishable_key}
-      proxyUrl={config.proxy_url || undefined}
+      proxyUrl={config.proxy_url ? new URL(config.proxy_url, BACKEND_URL).href : undefined}
       appearance={appearance}
-      routerPush={(to) => navigate(to)}
-      routerReplace={(to) => navigate(to, { replace: true })}
-      signInUrl="/sign-in"
-      signUpUrl="/sign-up"
-      signInFallbackRedirectUrl="/"
-      signUpFallbackRedirectUrl="/"
-      afterSignOutUrl="/"
+      routerPush={(to) => navigate(inApp(to))}
+      routerReplace={(to) => navigate(inApp(to), { replace: true })}
+      signInUrl={`${BASE}/sign-in`}
+      signUpUrl={`${BASE}/sign-up`}
+      signInFallbackRedirectUrl={`${BASE}/`}
+      signUpFallbackRedirectUrl={`${BASE}/`}
+      afterSignOutUrl={`${BASE}/`}
     >
       {children}
     </ClerkProvider>

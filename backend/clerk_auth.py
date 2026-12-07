@@ -41,7 +41,7 @@ def _secret_key() -> str:
 
 def _is_production() -> bool:
     # Only production instances are served through the /api/__clerk proxy.
-    return _publishable_key().startswith("pk_live_")
+    return _publishable_key().startswith("pk_live_") and os.environ.get("CLERK_PROXY", "") != "off"
 
 
 def _client_ip(request: Request) -> str:

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, NavLink, Navigate, Route, Routes } from "react-router-dom";
 import { Show, SignIn, SignUp, UserButton } from "@clerk/react";
-import ClerkAuthProvider from "@/components/auth/ClerkAuthProvider";
+import ClerkAuthProvider, { BASE } from "@/components/auth/ClerkAuthProvider";
 import { useApi } from "@/api";
 import Codes from "@/pages/Codes";
 import Users from "@/pages/Users";
@@ -60,11 +60,11 @@ function Shell() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={BASE}>
       <ClerkAuthProvider>
         <Routes>
-          <Route path="/sign-in/*" element={<AuthPage><SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" withSignUp /></AuthPage>} />
-          <Route path="/sign-up/*" element={<AuthPage><SignUp routing="path" path="/sign-up" signInUrl="/sign-in" /></AuthPage>} />
+          <Route path="/sign-in/*" element={<AuthPage><SignIn routing="path" path={`${BASE}/sign-in`} signUpUrl={`${BASE}/sign-up`} withSignUp /></AuthPage>} />
+          <Route path="/sign-up/*" element={<AuthPage><SignUp routing="path" path={`${BASE}/sign-up`} signInUrl={`${BASE}/sign-in`} /></AuthPage>} />
           <Route
             path="/*"
             element={

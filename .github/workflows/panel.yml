@@ -1,0 +1,55 @@
+name: Publish BAYIPTV Panel
+
+on:
+  push:
+    branches: [ main, master ]
+    paths: [ 'frontend/**', '.github/workflows/panel.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      REACT_APP_BACKEND_URL: ${{ vars.BAYIPTV_PANEL_API }}
+      PANEL_BASE: /${{ github.event.repository.name }}/
+    steps:
+      - name: Check server address
+        run: |
+          case "$REACT_APP_BACKEND_URL" in
+            https://*) ;;
+            *) echo "::error::Depo ayarlarinda Variables -> BAYIPTV_PANEL_API tanimli degil (ornek: https://panel-sunucunuz.com)"; exit 1 ;;
+          esac
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build panel
+        working-directory: frontend
+        run: |
+          yarn install --frozen-lockfile
+          REACT_APP_BACKEND_URL="${REACT_APP_BACKEND_URL%/}" yarn build
+          cp build/index.html build/404.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/build
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 
 export default defineConfig({
+  base: process.env.PANEL_BASE || "/",
   plugins: [react()],
   envPrefix: ["VITE_", "REACT_APP_"],
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
