@@ -85,6 +85,10 @@
     <string name="empty_section">Burada gösterilecek bir şey yok.</string>
     <string name="epg_hint">Yayın akışı bağlantısı (XMLTV, isteğe bağlı)</string>
     <string name="err_code">Bu kod geçerli değil.</string>
+    <string name="err_code_devices">Bu kod cihaz sınırına ulaşmış.</string>
+    <string name="err_code_disabled">Bu kod sağlayıcınız tarafından durdurulmuş.</string>
+    <string name="err_code_expired">Bu kodun süresi dolmuş.</string>
+    <string name="err_code_server">Aktivasyon sunucusuna ulaşılamadı. Daha sonra tekrar deneyin.</string>
     <string name="err_empty_list">Bu listede oynatılabilir içerik bulunamadı.</string>
     <string name="err_fields">Lütfen gerekli alanları doldurun</string>
     <string name="err_generic">Bir sorun oluştu: %1$s</string>
@@ -149,6 +153,7 @@
     <string name="fav_remove">Favoriden çıkar</string>
     <string name="guide">Yayın akışı</string>
     <string name="guide_empty">Bu kanal için yayın akışı bilgisi yok.</string>
+    <string name="guide_no_data">Bu listede henüz yayın akışı bilgisi yok. Rehber yüklendiğinde burada görünür.</string>
     <string name="hero_counts">%1$d kanal · %2$d film · %3$d dizi</string>
     <string name="hero_title">İzlemeye hazır.</string>
     <string name="home_hint">Favorilere eklemek için bir içeriğe uzun basın.</string>
@@ -225,6 +230,7 @@
     <string name="multi_pick">+ Kanal seç</string>
     <string name="multi_two">2 ekran</string>
     <string name="nav_favorites">Favoriler</string>
+    <string name="nav_guide">Yayın Rehberi</string>
     <string name="nav_home">Ana Sayfa</string>
     <string name="nav_live">Canlı TV</string>
     <string name="nav_movies">Filmler</string>

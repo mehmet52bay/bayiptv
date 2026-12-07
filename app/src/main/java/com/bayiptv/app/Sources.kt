@@ -66,7 +66,8 @@ object Sources {
                 return@form false
             }
             val wait = act.progress(act.getString(R.string.checking_code))
-            Bg.run({ resolve(value) }) { result ->
+            val device = act.store.deviceId()
+            Bg.run({ resolve(value, device) }) { result ->
                 wait.dismiss()
                 result.onSuccess { Importer.run(act, it) }
                     .onFailure { act.alert(act.getString(R.string.src_code), act.describe(it)) }
@@ -75,11 +76,21 @@ object Sources {
         }
     }
 
-    private fun resolve(code: String): Profile {
+    private fun resolve(code: String, device: String): Profile {
         val base = BuildConfig.ACTIVATION_URL
         if (!base.startsWith("https://")) throw UserError(R.string.code_not_configured)
-        val o = runCatching { JSONObject(Net.text(base + (if ('?' in base) "&" else "?") + "code=" + Net.enc(code), 64 * 1024)) }
-            .getOrElse { throw UserError(R.string.err_code) }
+        val link = base + (if ('?' in base) "&" else "?") + "code=" + Net.enc(code) + "&device=" + Net.enc(device)
+        val o = runCatching { JSONObject(Net.text(link, 64 * 1024)) }.getOrElse { e ->
+            throw UserError(
+                when (e.message) {
+                    "HTTP 410" -> R.string.err_code_expired
+                    "HTTP 423" -> R.string.err_code_disabled
+                    "HTTP 409" -> R.string.err_code_devices
+                    "HTTP 404" -> R.string.err_code
+                    else -> R.string.err_code_server
+                }
+            )
+        }
         val name = o.optString("name").ifBlank { code }
         return when {
             o.optString("type") == Profile.XTREAM && o.optString("host").isNotBlank() ->

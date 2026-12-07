@@ -6,3 +6,6 @@ local.properties
 *.keystore
 .idea/
 *.iml
+node_modules/
+frontend/build/
+__pycache__/

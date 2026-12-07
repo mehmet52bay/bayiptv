@@ -173,4 +173,27 @@ class AppSmokeTest {
             sc.onActivity { act -> assertTrue(texts(root(act)).count { it == act.getString(R.string.multi_pick) } == 2) }
         }
     }
+
+    @Test
+    fun guideShowsEmptyStateThenProgrammeGrid() {
+        seed()
+        ActivityScenario.launch(MainActivity::class.java).use { sc ->
+            idle()
+            sc.onActivity { act ->
+                Epg.put(emptyMap())
+                act.show(MainActivity.GUIDE)
+                assertTrue(texts(root(act)).contains(act.getString(R.string.guide_no_data)))
+                val now = System.currentTimeMillis()
+                Epg.put(mapOf("news.tr" to listOf(Program(now - 600_000, now + 1800_000, "Ana Haber"), Program(now + 1800_000, now + 5400_000, "Spor Saati"))))
+                act.show(MainActivity.GUIDE)
+                val rows = findRecycler(root(act))!!
+                assertEquals(1, rows.adapter!!.itemCount)
+                rows.measure(View.MeasureSpec.makeMeasureSpec(4000, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(600, View.MeasureSpec.EXACTLY))
+                rows.layout(0, 0, 4000, 600)
+                val all = texts(rows)
+                assertTrue(all.containsAll(listOf("Haber, Bir", "Ana Haber", "Spor Saati")))
+                Epg.put(emptyMap())
+            }
+        }
+    }
 }

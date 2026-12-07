@@ -22,3 +22,15 @@ CI: .github/workflows/build.yml builds APK, uploads artifact + release. Optional
 ## Backlog
 P1: activation code server/admin panel; full EPG grid; catch-up/timeshift
 P2: Chromecast, external player, downloadable subtitles, recordings, themes
+
+## Added (2026-12, iteration 2)
+- Admin panel (web): /app/backend (FastAPI + MongoDB `codes`, `users`), /app/frontend (React + Vite on port 3000, plain CSS). Clerk (Google only), roles admin/member, ADMIN_EMAIL=mehmet52bay@gmail.com. Users page at /users.
+- Codes: note, Xtream or M3U, expiry date, device limit (+reset), stop/reopen, soft delete. Public `GET /api/activate?code=&device=` -> 200 / 404 invalid / 410 expired / 423 disabled / 409 device limit / 429 throttled (20/min per IP).
+- Android: full TV guide grid (GuideScreen, 24h timeline, sticky channel column, now-line, category filter), device id sent with activation, specific activation error messages.
+- Verified: backend/tests/panel_check.py 27/27; panel UI flow by screenshot (create, search, toggle, users); Android build + 32 Robolectric tests.
+- Not verified: real Google sign-in as mehmet52bay@gmail.com; Android app against the panel on a real device; guide grid with real XMLTV / on a TV remote.
+- Env notes: Android SDK now in /root/android, aapt2 wrapper /root/aapt/aapt2 (`-Pandroid.aapt2FromMavenOverride=/root/aapt/aapt2`). /tmp is not reliable between tool calls.
+
+## Backlog
+P1: publish panel, set GitHub variable BAYIPTV_ACTIVATION_URL=<live url>/api/activate; catch-up/timeshift; channel preview
+P2: bulk code creation/export, per-code usage history, Chromecast, themes

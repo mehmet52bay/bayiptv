@@ -95,6 +95,7 @@ class MainActivity : AppCompatActivity() {
             when (section) {
                 HOME -> HomeScreen(this).build()
                 SETTINGS -> SettingsScreen(this).build()
+                GUIDE -> GuideScreen(this).build()
                 else -> LibraryScreen(this, section).build()
             }
         )
@@ -106,7 +107,7 @@ class MainActivity : AppCompatActivity() {
         nav.addView(label("BAYIPTV", 20f, Palette.ACCENT, true).apply { setPadding(dp(6), dp(6), dp(14), if (vertical) dp(18) else dp(6)) })
         val entries = listOf(
             HOME to R.string.nav_home, Item.LIVE to R.string.nav_live, Item.MOVIE to R.string.nav_movies, Item.SERIES to R.string.nav_series,
-            FAV to R.string.nav_favorites, MULTI to R.string.nav_multi, SETTINGS to R.string.nav_settings
+            GUIDE to R.string.nav_guide, FAV to R.string.nav_favorites, MULTI to R.string.nav_multi, SETTINGS to R.string.nav_settings
         )
         entries.forEach { (id, res) ->
             val view = pill(getString(res), filled = id == section) { show(id) }
@@ -178,6 +179,7 @@ class MainActivity : AppCompatActivity() {
     companion object {
         const val HOME = "home"
         const val FAV = "fav"
+        const val GUIDE = "guide"
         const val MULTI = "multi"
         const val SETTINGS = "settings"
     }

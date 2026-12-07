@@ -22,6 +22,15 @@ object Epg {
         return data[tvgId.lowercase(Locale.ROOT)]?.firstOrNull { it.start <= t && t < it.stop }
     }
 
+    fun has(tvgId: String): Boolean = tvgId.isNotEmpty() && data.containsKey(tvgId.lowercase(Locale.ROOT))
+
+    fun between(tvgId: String, from: Long, to: Long): List<Program> =
+        data[tvgId.lowercase(Locale.ROOT)].orEmpty().filter { it.stop > from && it.start < to }
+
+    internal fun put(map: Map<String, List<Program>>) {
+        data = map
+    }
+
     fun upcoming(tvgId: String, count: Int = 12): List<Program> {
         val t = System.currentTimeMillis()
         return data[tvgId.lowercase(Locale.ROOT)].orEmpty().filter { it.stop > t }.take(count)

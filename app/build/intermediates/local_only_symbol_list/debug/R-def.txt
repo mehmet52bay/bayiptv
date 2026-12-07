@@ -30,6 +30,10 @@ string empty_library
 string empty_section
 string epg_hint
 string err_code
+string err_code_devices
+string err_code_disabled
+string err_code_expired
+string err_code_server
 string err_empty_list
 string err_fields
 string err_generic
@@ -41,6 +45,7 @@ string fav_add
 string fav_remove
 string guide
 string guide_empty
+string guide_no_data
 string hero_counts
 string hero_title
 string home_hint
@@ -60,6 +65,7 @@ string multi_hint
 string multi_pick
 string multi_two
 string nav_favorites
+string nav_guide
 string nav_home
 string nav_live
 string nav_movies

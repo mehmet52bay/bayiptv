@@ -1,0 +1,20 @@
+{
+  "name": "bayiptv-panel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@clerk/react": "6.17.0",
+    "@clerk/ui": "1.38.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "lucide-react": "^1.88.0",
+    "react": "18",
+    "react-dom": "18",
+    "react-router-dom": "6",
+    "vite": "^8.4.1"
+  }
+}

@@ -103,4 +103,10 @@
     <string name="multi_pick">+ Choose channel</string>
     <string name="multi_two">2 screens</string>
     <string name="multi_four">4 screens</string>
+    <string name="nav_guide">TV Guide</string>
+    <string name="guide_no_data">This playlist has no TV guide data yet. It appears here once the guide has loaded.</string>
+    <string name="err_code_expired">This code has expired.</string>
+    <string name="err_code_disabled">This code has been disabled by your provider.</string>
+    <string name="err_code_devices">This code has reached its device limit.</string>
+    <string name="err_code_server">The activation server could not be reached. Try again later.</string>
 </resources>

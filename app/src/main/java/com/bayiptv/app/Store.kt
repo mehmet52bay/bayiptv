@@ -148,6 +148,9 @@ class Store private constructor(context: Context) {
         prefs.edit().putString("hist_${activeId()}", arr.toString()).apply()
     }
 
+    fun deviceId(): String = prefs.getString("device_id", null)
+        ?: UUID.randomUUID().toString().replace("-", "").also { prefs.edit().putString("device_id", it).apply() }
+
     fun hasPin(): Boolean = !prefs.getString("pin_hash", "").isNullOrEmpty()
 
     fun setPin(pin: String?) {

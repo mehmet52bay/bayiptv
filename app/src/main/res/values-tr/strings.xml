@@ -103,4 +103,10 @@
     <string name="multi_pick">+ Kanal seç</string>
     <string name="multi_two">2 ekran</string>
     <string name="multi_four">4 ekran</string>
+    <string name="nav_guide">Yayın Rehberi</string>
+    <string name="guide_no_data">Bu listede henüz yayın akışı bilgisi yok. Rehber yüklendiğinde burada görünür.</string>
+    <string name="err_code_expired">Bu kodun süresi dolmuş.</string>
+    <string name="err_code_disabled">Bu kod sağlayıcınız tarafından durdurulmuş.</string>
+    <string name="err_code_devices">Bu kod cihaz sınırına ulaşmış.</string>
+    <string name="err_code_server">Aktivasyon sunucusuna ulaşılamadı. Daha sonra tekrar deneyin.</string>
 </resources>
