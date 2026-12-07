@@ -9,3 +9,10 @@ local.properties
 node_modules/
 frontend/build/
 __pycache__/
+.env
+.env.*
+*.env
+credentials.json
+*.pem
+*.key
+.credentials
