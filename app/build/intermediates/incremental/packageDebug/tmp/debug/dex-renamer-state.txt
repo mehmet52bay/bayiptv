@@ -1,12 +1,12 @@
-#Sun Dec 06 22:41:26 UTC 2026
-path.3=7/classes.dex
-path.2=3/classes.dex
+#Mon Dec 07 00:57:52 UTC 2026
+path.3=classes2.dex
+path.2=7/classes.dex
 path.1=0/classes.dex
 path.0=classes.dex
-base.3=/home/runner/work/bayiptv-compose/bayiptv-compose/app/build/intermediates/dex/debug/mergeProjectDexDebug/7/classes.dex
-base.2=/home/runner/work/bayiptv-compose/bayiptv-compose/app/build/intermediates/dex/debug/mergeProjectDexDebug/3/classes.dex
-base.1=/home/runner/work/bayiptv-compose/bayiptv-compose/app/build/intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex
-base.0=/home/runner/work/bayiptv-compose/bayiptv-compose/app/build/intermediates/dex/debug/mergeExtDexDebug/classes.dex
+base.3=/app/app/build/intermediates/dex/debug/mergeExtDexDebug/classes2.dex
+base.2=/app/app/build/intermediates/dex/debug/mergeProjectDexDebug/7/classes.dex
+base.1=/app/app/build/intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex
+base.0=/app/app/build/intermediates/dex/debug/mergeExtDexDebug/classes.dex
 renamed.3=classes4.dex
 renamed.2=classes3.dex
 renamed.1=classes2.dex

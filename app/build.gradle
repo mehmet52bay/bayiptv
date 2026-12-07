@@ -3,6 +3,9 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+def activationUrl = project.findProperty('activationUrl') ?: System.getenv('BAYIPTV_ACTIVATION_URL') ?: ''
+def keystorePath = System.getenv('BAYIPTV_KEYSTORE_FILE')
+
 android {
     namespace 'com.bayiptv.app'
     compileSdk 34
@@ -11,15 +14,27 @@ android {
         applicationId "com.bayiptv.app"
         minSdk 21
         targetSdk 34
-        versionCode 2
-        versionName "1.1.0"
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '3').toInteger() + 100)
+        versionName "2.0.0"
+        buildConfigField "String", "ACTIVATION_URL", "\"${activationUrl}\""
     }
 
-    buildFeatures { viewBinding true }
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv('BAYIPTV_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('BAYIPTV_KEY_ALIAS')
+                keyPassword System.getenv('BAYIPTV_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildFeatures { buildConfig true }
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig keystorePath ? signingConfigs.release : signingConfigs.debug
         }
     }
     compileOptions {
@@ -27,6 +42,7 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = '17' }
+    testOptions { unitTests { includeAndroidResources = true } }
 }
 
 dependencies {
@@ -34,8 +50,14 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.activity:activity-ktx:1.8.2'
     implementation 'com.google.android.material:material:1.11.0'
-    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+    implementation 'io.coil-kt:coil:2.5.0'
     implementation 'androidx.media3:media3-exoplayer:1.2.1'
+    implementation 'androidx.media3:media3-exoplayer-hls:1.2.1'
     implementation 'androidx.media3:media3-ui:1.2.1'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.11.1'
+    testImplementation 'androidx.test:core:1.5.0'
 }

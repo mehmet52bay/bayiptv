@@ -1,30 +1,53 @@
 # BAYIPTV
 
-BAYIPTV is an Android IPTV client for playlists and streams that the user is authorized to access. It does not provide channels or copyrighted media.
+BAYIPTV, telefon, tablet ve Android TV için bir IPTV **oynatıcısıdır**. Kanal veya içerik sağlamaz; kullanıcı yalnızca kullanma hakkı olan kendi listesini ekler.
 
-## Current implementation
-- Dark, TV-friendly responsive layout with focusable navigation and a clear visual hierarchy.
-- Import M3U playlists from an HTTP(S) URL, a local document, or Xtream Codes login details (M3U endpoint).
-- M3U metadata parsing for channel name, group, logo URL and EPG id; live/movie/series grouping heuristics.
-- Search, group filters, favorites, recently played history and locally persisted library.
-- Media3/ExoPlayer playback with standard playback controls.
-- Playlist download size limit and network timeouts.
+## Özellikler
+- **Kaynak ekleme:** Xtream Codes girişi, M3U bağlantısı, cihazdaki M3U dosyası, aktivasyon kodu
+- **Canlı TV / Filmler / Diziler:** kategoriler, arama, afiş ve logo görselleri, Xtream dizilerinde sezon/bölüm listesi
+- **Yayın akışı (EPG):** XMLTV; listede "şimdi" bilgisi ve ilerleme çubuğu, oynatıcıda şimdi/sonraki, kanal için akış listesi
+- **Favoriler ve izlemeye devam et:** film/dizilerde kaldığın yerden devam
+- **Çoklu profil:** birden fazla liste, profil değiştirme, yenileme, silme
+- **Ebeveyn kilidi:** PIN ile seçilen kategorileri gizleme
+- **Çoklu ekran:** aynı anda 2 veya 4 kanal
+- **Oynatıcı:** Media3/ExoPlayer (HLS dahil), ses/altyazı seçimi, görüntü oranı, kumandayla kanal değiştirme
+- **Android TV:** ana ekran (leanback) simgesi ve kumanda ile gezinme
+- **Dil:** Türkçe ve İngilizce (cihaz diline göre)
 
-## Build
-Open the project in Android Studio with JDK 17 and run the `app` configuration. Internet access is used only to fetch the playlist and the stream selected by the user.
+Giriş bilgileri cihazda şifreli olarak saklanır.
 
-## Known next steps
-The first playable client milestone does not yet include XMLTV/EPG schedule rendering, Xtream VOD/category API synchronization, Chromecast/DLNA discovery, subtitle/audio track settings, or automated UI/device testing. These require follow-up implementation and supported devices/services. IPTV providers and playlist formats vary; only use sources for which you have permission.
+## APK alma (GitHub)
+`main` dalına her gönderimde GitHub Actions APK'yı derler:
+- **Actions → son çalışma → Artifacts → BAYIPTV-APK**, veya
+- **Releases** sayfasındaki `BAYIPTV.apk`
 
-Proje genelini incele: bayiptv-compose uygulamasının amacı, özellikleri, mimarisi ve teknolojileri özetlenecek.
-Kurulum talimatlarını yaz: Gereksinimler, JDK sürümü, Android SDK, Gradle ve bağımlılıklar belirlenecek.
-Çalıştırma adımlarını ekle: Android Studio veya terminal üzerinden derleme ve çalıştırma komutları yazılacak.
-Özellikleri listele: IPTV desteği, oynatma, kanal yönetimi ve kullanıcı arayüzü özellikleri madde madde eklenebilir.
-Proje yapısını anlat: Ana paketler, klasörler ve önemli dosyaların görevleri açıklanacak.
-Yapılandırma bölümünü oluştur: API, kanal listesi, yapılandırma dosyaları veya ortam değişkenleri gibi ayarlar belirlenecek.
-Teknoloji listesini ekle: Java, Kotlin, Jetpack Compose, Gradle ve kullanılan önemli kütüphaneler yazılacak.
-Ekran görüntülerini ekle: Uygulamanın ana ekranları ve özellikleri gösterilecek görseller hazırlanacak.
-Test talimatlarını yaz: Birim ve arayüz testlerinin çalıştırma komutları eklenebilir.
-Katkıda bulunma bölümünü ekle: Fork, dal oluşturma, commit ve pull request adımları yazılacak.
-Lisans ve iletişim bilgilerini ekle: Lisans türü ve proje sahibi/iletişim bağlantıları belirtilecek.
-README’yi gözden geçir: Yazım hataları, bozuk bağlantılar, güncel komutlar ve biçimlendirme kontrol edilecek.
+İmza anahtarı tanımlanmadığında APK her derlemede farklı bir geçici anahtarla imzalanır; bu durumda yeni sürümü kurmadan önce eskisini kaldırmak gerekir. Güncellemelerin üzerine kurulabilmesi için depo ayarlarına şu **Secrets** eklenir:
+`BAYIPTV_KEYSTORE_BASE64`, `BAYIPTV_KEYSTORE_PASSWORD`, `BAYIPTV_KEY_ALIAS`, `BAYIPTV_KEY_PASSWORD`
+
+## Aktivasyon kodu
+Uygulama, kodu sizin yönettiğiniz bir HTTPS adresine sorar. Adres, depo ayarlarında **Variables → `BAYIPTV_ACTIVATION_URL`** olarak tanımlanır (tanımlı değilse uygulama bu seçenekte bilgi mesajı gösterir). Bu depoda sunucu yoktur.
+
+İstek: `GET {BAYIPTV_ACTIVATION_URL}?code=KOD`
+
+Yanıt (JSON), ikisinden biri:
+```json
+{"name": "Profil adı", "type": "xtream", "host": "http://sunucu:port", "username": "...", "password": "..."}
+```
+```json
+{"name": "Profil adı", "type": "m3u", "url": "http://.../liste.m3u", "epg": "http://.../epg.xml"}
+```
+Geçersiz kodda 2xx dışı bir durum kodu döndürün.
+
+## Yerelde derleme
+JDK 17 ve Android SDK (platform 34) gerekir.
+```
+./gradlew assembleDebug        # app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest    # testler
+```
+
+## Yapı
+`app/src/main/java/com/bayiptv/app/`
+- `MainActivity`, `HomeScreen`, `LibraryScreen`, `SettingsScreen` – ekranlar
+- `PlayerActivity`, `MultiViewActivity` – oynatma
+- `Sources` – kaynak ekleme ve içe aktarma · `M3uParser`, `XtreamApi`, `Epg`, `Net` – veri
+- `Store` – profiller, kütüphane, favoriler, geçmiş, PIN · `Ui`, `ItemAdapter` – arayüz yardımcıları

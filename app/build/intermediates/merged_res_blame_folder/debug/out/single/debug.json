@@ -1,14 +1,22 @@
 [
     {
-        "merged": "com.bayiptv.app-merged_res-31:/drawable_bg_gradient.xml.flat",
-        "source": "com.bayiptv.app-main-33:/drawable/bg_gradient.xml"
+        "merged": "com.bayiptv.app-merged_res-4:/drawable_ic_logo.xml.flat",
+        "source": "com.bayiptv.app-main-6:/drawable/ic_logo.xml"
     },
     {
-        "merged": "com.bayiptv.app-merged_res-31:/layout_activity_main.xml.flat",
-        "source": "com.bayiptv.app-main-33:/layout/activity_main.xml"
+        "merged": "com.bayiptv.app-merged_res-4:/drawable-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.bayiptv.app-main-6:/drawable-anydpi-v26/ic_launcher.xml"
     },
     {
-        "merged": "com.bayiptv.app-merged_res-31:/drawable_bg_btn_neon.xml.flat",
-        "source": "com.bayiptv.app-main-33:/drawable/bg_btn_neon.xml"
+        "merged": "com.bayiptv.app-merged_res-4:/font_display.ttf.flat",
+        "source": "com.bayiptv.app-main-6:/font/display.ttf"
+    },
+    {
+        "merged": "com.bayiptv.app-merged_res-4:/drawable_ic_launcher.xml.flat",
+        "source": "com.bayiptv.app-main-6:/drawable/ic_launcher.xml"
+    },
+    {
+        "merged": "com.bayiptv.app-merged_res-4:/drawable_banner.xml.flat",
+        "source": "com.bayiptv.app-main-6:/drawable/banner.xml"
     }
 ]

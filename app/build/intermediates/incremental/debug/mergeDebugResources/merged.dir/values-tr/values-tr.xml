@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:ns1="urn:oasis:names:tc:xliff:document:1.2" xmlns:ns2="http://schemas.android.com/tools">
+    <string-array name="exo_controls_playback_speeds">
+    <item>0,25x</item>
+    <item>0,5x</item>
+    <item>0,75x</item>
+    <item>Normal</item>
+    <item>1,25x</item>
+    <item>1,5x</item>
+    <item>2x</item>
+  </string-array>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+    <item quantity="one">%d saniye ileri sar</item>
+    <item quantity="other">%d saniye ileri sar</item>
+  </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+    <item quantity="one">%d saniye geri sar</item>
+    <item quantity="other">%d saniye geri sar</item>
+  </plurals>
     <plurals name="mtrl_badge_content_description">
     <item quantity="one">%d yeni bildirim</item>
     <item quantity="other">%d yeni bildirim</item>
@@ -31,6 +48,15 @@
     <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"Şununla paylaş:"</string>
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"<ns1:g id="APPLICATION_NAME">%s</ns1:g> ile paylaş"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"Daralt"</string>
+    <string name="about">Hakkında</string>
+    <string name="activate">Etkinleştir</string>
+    <string name="active">aktif</string>
+    <string name="add_source">Liste ekle</string>
+    <string name="add_source_sub">Xtream, M3U bağlantısı, aktivasyon kodu veya dosya</string>
+    <string name="all_categories">Tüm kategoriler</string>
+    <string name="aspect_fill">Doldur</string>
+    <string name="aspect_fit">Sığdır</string>
+    <string name="aspect_stretch">Uzat</string>
     <string name="bottomsheet_action_collapse">Alt sayfayı daralt</string>
     <string name="bottomsheet_action_expand">Alt sayfayı genişlet</string>
     <string name="bottomsheet_action_expand_halfway">Yarım genişlet</string>
@@ -43,13 +69,102 @@
     <string msgid="6107532579223922871" name="call_notification_incoming_text">"Gelen arama"</string>
     <string msgid="8623827134497363134" name="call_notification_ongoing_text">"Devam eden arama"</string>
     <string msgid="59049573811482460" name="call_notification_screening_text">"Gelen arama süzülüyor"</string>
+    <string name="categories">Kategoriler</string>
     <string name="character_counter_content_description">Girilen karakter: %1$d / %2$d</string>
     <string name="character_counter_overflowed_content_description">Karakter sınırı aşıldı %1$d / %2$d</string>
+    <string name="checking_code">Kod kontrol ediliyor…</string>
     <string name="clear_text_end_icon_content_description">Metni temizle</string>
+    <string name="code_hint">Aktivasyon kodu</string>
+    <string name="code_not_configured">Bu sürümde tanımlı bir aktivasyon sunucusu yok. Xtream girişi veya M3U bağlantısı kullanın.</string>
+    <string name="code_note">Sağlayıcınızın verdiği kodu girin.</string>
+    <string name="connect">Bağlan</string>
+    <string name="continue_watching">İzlemeye devam et</string>
+    <string name="delete_confirm">“%1$s” favorileri ve geçmişiyle birlikte silinsin mi?</string>
+    <string name="disclaimer">BAYIPTV yalnızca bir oynatıcıdır. Kanal veya içerik sağlamaz; yalnızca kullanma hakkınız olan kaynakları ekleyin.</string>
+    <string name="empty_library">Henüz içerik yok. Ayarlar\'dan liste ekleyin.</string>
+    <string name="empty_section">Burada gösterilecek bir şey yok.</string>
+    <string name="epg_hint">Yayın akışı bağlantısı (XMLTV, isteğe bağlı)</string>
+    <string name="err_code">Bu kod geçerli değil.</string>
+    <string name="err_empty_list">Bu listede oynatılabilir içerik bulunamadı.</string>
+    <string name="err_fields">Lütfen gerekli alanları doldurun</string>
+    <string name="err_generic">Bir sorun oluştu: %1$s</string>
+    <string name="err_load_title">Liste yüklenemedi</string>
+    <string name="err_xtream_auth">Giriş başarısız veya hesap aktif değil.</string>
+    <string name="err_xtream_server">Sunucu bir Xtream servisi gibi yanıt vermedi. Adresi kontrol edin.</string>
     <string name="error_icon_content_description">Hata</string>
+    <string name="exo_controls_cc_disabled_description">Altyazıları etkinleştir</string>
+    <string name="exo_controls_cc_enabled_description">Altyazıları devre dışı bırak</string>
+    <string name="exo_controls_fastforward_description">İleri sar</string>
+    <string name="exo_controls_fullscreen_enter_description">Tam ekrana geç</string>
+    <string name="exo_controls_fullscreen_exit_description">Tam ekrandan çık</string>
+    <string name="exo_controls_hide">Oynatıcı kontrollerini gizle</string>
+    <string name="exo_controls_next_description">Sonraki</string>
+    <string name="exo_controls_overflow_hide_description">Ek ayarları gizle</string>
+    <string name="exo_controls_overflow_show_description">Ek ayarları göster</string>
+    <string name="exo_controls_pause_description">Duraklat</string>
+    <string name="exo_controls_play_description">Çal</string>
+    <string name="exo_controls_playback_speed">Hız</string>
+    <string name="exo_controls_previous_description">Önceki</string>
+    <string name="exo_controls_repeat_all_description">Geçerli mod: Tümünü tekrarla. Tekrarlamayı aç/kapat.</string>
+    <string name="exo_controls_repeat_off_description">Geçerli mod: Tekrarlama. Tekrarlamayı aç/kapat.</string>
+    <string name="exo_controls_repeat_one_description">Geçerli mod: Birini tekrarla. Tekrarlamayı aç/kapat.</string>
+    <string name="exo_controls_rewind_description">Geri sar</string>
+    <string name="exo_controls_seek_bar_description">Çalma ilerleme durumu</string>
+    <string name="exo_controls_settings_description">Ayarlar</string>
+    <string name="exo_controls_show">Oynatıcı kontrollerini göster</string>
+    <string name="exo_controls_shuffle_off_description">Karıştırma modunu etkinleştir</string>
+    <string name="exo_controls_shuffle_on_description">Karıştırma modunu devre dışı bırak</string>
+    <string name="exo_controls_stop_description">Durdur</string>
+    <string name="exo_controls_vr_description">VR modu</string>
+    <string name="exo_download_completed">İndirme işlemi tamamlandı</string>
+    <string name="exo_download_description">İndir</string>
+    <string name="exo_download_downloading">İndiriliyor</string>
+    <string name="exo_download_failed">İndirilemedi</string>
+    <string name="exo_download_notification_channel_name">İndirilenler</string>
+    <string name="exo_download_paused">İndirmeler duraklatıldı</string>
+    <string name="exo_download_paused_for_network">İndirmeler için ağ bekleniyor</string>
+    <string name="exo_download_paused_for_wifi">İndirmeler için kablosuz ağ bekleniyor</string>
+    <string name="exo_download_removing">İndirilenler kaldırılıyor</string>
+    <string name="exo_item_list">%1$s, %2$s</string>
+    <string name="exo_track_bitrate">%1$.2f Mbps</string>
+    <string name="exo_track_mono">Mono</string>
+    <string name="exo_track_resolution">%1$d × %2$d</string>
+    <string name="exo_track_role_alternate">Alternatif</string>
+    <string name="exo_track_role_closed_captions">Altyazı</string>
+    <string name="exo_track_role_commentary">Anlatım</string>
+    <string name="exo_track_role_supplementary">Ek kanal</string>
+    <string name="exo_track_selection_auto">Otomatik</string>
+    <string name="exo_track_selection_none">Yok</string>
+    <string name="exo_track_selection_title_audio">Ses</string>
+    <string name="exo_track_selection_title_text">Metin</string>
+    <string name="exo_track_selection_title_video">Video</string>
+    <string name="exo_track_stereo">Stereo</string>
+    <string name="exo_track_surround">Surround ses</string>
+    <string name="exo_track_surround_5_point_1">5.1 surround ses</string>
+    <string name="exo_track_surround_7_point_1">7.1 surround ses</string>
+    <string name="exo_track_unknown">Bilinmiyor</string>
+    <string name="expires">bitiş %1$s</string>
     <string name="exposed_dropdown_menu_content_description">Açılır menüyü göster</string>
+    <string name="fav_add">Favorilere ekle</string>
+    <string name="fav_remove">Favoriden çıkar</string>
+    <string name="guide">Yayın akışı</string>
+    <string name="guide_empty">Bu kanal için yayın akışı bilgisi yok.</string>
+    <string name="hero_counts">%1$d kanal · %2$d film · %3$d dizi</string>
+    <string name="hero_title">İzlemeye hazır.</string>
+    <string name="home_hint">Favorilere eklemek için bir içeriğe uzun basın.</string>
     <string name="icon_content_description">İletişim kutusu simgesi</string>
     <string name="item_view_role_description">Sekme</string>
+    <string name="kind_file">Yerel dosya</string>
+    <string name="kind_m3u">M3U bağlantısı</string>
+    <string name="kind_xtream">Xtream hesabı</string>
+    <string name="load">Yükle</string>
+    <string name="loaded_count">%1$d içerik yüklendi</string>
+    <string name="loading_episodes">Bölümler yükleniyor…</string>
+    <string name="loading_list">Liste yükleniyor…</string>
+    <string name="lock_now">Kilitli kategorileri gizle</string>
+    <string name="locked_categories">Kilitli kategoriler</string>
+    <string name="locked_count">%1$d kategori kilitli</string>
+    <string name="m3u_hint">Liste bağlantısı (http://…)</string>
     <string name="material_clock_toggle_content_description">ÖÖ veya ÖS\'yi seçin</string>
     <string name="material_hour_24h_suffix">%1$s saat</string>
     <string name="material_hour_selection">Saat seçin</string>
@@ -105,7 +220,54 @@
     <string name="mtrl_picker_toggle_to_year_selection">Yıl görünümüne geçmek için dokunun</string>
     <string name="mtrl_timepicker_cancel">İptal</string>
     <string name="mtrl_timepicker_confirm">Tamam</string>
+    <string name="multi_four">4 ekran</string>
+    <string name="multi_hint">Sesini duymak için bir ekranı seçin. Kanalı değiştirmek için tekrar seçin.</string>
+    <string name="multi_pick">+ Kanal seç</string>
+    <string name="multi_two">2 ekran</string>
+    <string name="nav_favorites">Favoriler</string>
+    <string name="nav_home">Ana Sayfa</string>
+    <string name="nav_live">Canlı TV</string>
+    <string name="nav_movies">Filmler</string>
+    <string name="nav_multi">Çoklu Ekran</string>
+    <string name="nav_series">Diziler</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="next_channel">Kanal ›</string>
+    <string name="now_playing">Şimdi: %1$s</string>
+    <string name="parental">Ebeveyn kilidi</string>
+    <string name="password">Şifre</string>
     <string name="password_toggle_content_description">Şifreyi göster</string>
+    <string name="pin_change">PIN değiştir</string>
+    <string name="pin_current">Mevcut PIN</string>
+    <string name="pin_new">Yeni PIN (en az 4 rakam)</string>
+    <string name="pin_remove">PIN\'i kaldır</string>
+    <string name="pin_set">PIN belirle</string>
+    <string name="pin_short">En az 4 rakam girin</string>
+    <string name="pin_sub">Seçtiğiniz kategorileri PIN arkasına gizleyin</string>
+    <string name="pin_wrong">PIN hatalı</string>
+    <string name="play_error">Bu yayın oynatılamadı. Bağlantınızı ve aboneliğinizi kontrol edin.</string>
+    <string name="prev_channel">‹ Kanal</string>
+    <string name="profile_delete">Sil</string>
+    <string name="profile_name_hint">Profil adı (isteğe bağlı)</string>
+    <string name="profile_refresh">Listeyi yenile</string>
+    <string name="profile_use">Bu profili kullan</string>
+    <string name="profiles">Profiller</string>
+    <string name="refresh_file">Yerel dosyalar yenilenemez. Dosyayı yeniden ekleyin.</string>
+    <string name="resumed">Kaldığınız yerden devam ediliyor</string>
+    <string name="retry">Tekrar dene</string>
+    <string name="rights_note">Servis sağlayıcınızın verdiği bilgileri kullanın.</string>
+    <string name="save">Kaydet</string>
+    <string name="search">Ara</string>
     <string msgid="6264217191555673260" name="search_menu_title">"Ara"</string>
+    <string name="src_code">Aktivasyon kodu</string>
+    <string name="src_file">Cihazdaki M3U dosyası</string>
+    <string name="src_m3u">M3U liste bağlantısı</string>
+    <string name="src_xtream">Xtream Codes ile giriş</string>
     <string msgid="6277540029070332960" name="status_bar_notification_info_overflow">"999+"</string>
+    <string name="unlock">Kilitli kategorileri göster</string>
+    <string name="unlock_sub">Uygulama kapanana kadar geçerlidir</string>
+    <string name="username">Kullanıcı adı</string>
+    <string name="welcome_body">Canlı TV, film ve dizileri izlemek için yayın listeni ekle.</string>
+    <string name="welcome_kicker">BAYIPTV OYNATICI</string>
+    <string name="welcome_title">Televizyon,\nsenin kurallarınla.</string>
+    <string name="xtream_host_hint">Sunucu adresi (http://sunucu:port)</string>
 </resources>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_home">Ana Sayfa</string>
+    <string name="nav_live">Canlı TV</string>
+    <string name="nav_movies">Filmler</string>
+    <string name="nav_series">Diziler</string>
+    <string name="nav_favorites">Favoriler</string>
+    <string name="nav_multi">Çoklu Ekran</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <string name="welcome_kicker">BAYIPTV OYNATICI</string>
+    <string name="welcome_title">Televizyon,\nsenin kurallarınla.</string>
+    <string name="welcome_body">Canlı TV, film ve dizileri izlemek için yayın listeni ekle.</string>
+    <string name="disclaimer">BAYIPTV yalnızca bir oynatıcıdır. Kanal veya içerik sağlamaz; yalnızca kullanma hakkınız olan kaynakları ekleyin.</string>
+    <string name="rights_note">Servis sağlayıcınızın verdiği bilgileri kullanın.</string>
+
+    <string name="add_source">Liste ekle</string>
+    <string name="add_source_sub">Xtream, M3U bağlantısı, aktivasyon kodu veya dosya</string>
+    <string name="src_xtream">Xtream Codes ile giriş</string>
+    <string name="src_m3u">M3U liste bağlantısı</string>
+    <string name="src_code">Aktivasyon kodu</string>
+    <string name="src_file">Cihazdaki M3U dosyası</string>
+    <string name="profile_name_hint">Profil adı (isteğe bağlı)</string>
+    <string name="xtream_host_hint">Sunucu adresi (http://sunucu:port)</string>
+    <string name="username">Kullanıcı adı</string>
+    <string name="password">Şifre</string>
+    <string name="m3u_hint">Liste bağlantısı (http://…)</string>
+    <string name="epg_hint">Yayın akışı bağlantısı (XMLTV, isteğe bağlı)</string>
+    <string name="code_hint">Aktivasyon kodu</string>
+    <string name="code_note">Sağlayıcınızın verdiği kodu girin.</string>
+    <string name="code_not_configured">Bu sürümde tanımlı bir aktivasyon sunucusu yok. Xtream girişi veya M3U bağlantısı kullanın.</string>
+    <string name="checking_code">Kod kontrol ediliyor…</string>
+    <string name="connect">Bağlan</string>
+    <string name="load">Yükle</string>
+    <string name="activate">Etkinleştir</string>
+    <string name="save">Kaydet</string>
+    <string name="loading_list">Liste yükleniyor…</string>
+    <string name="loading_episodes">Bölümler yükleniyor…</string>
+    <string name="loaded_count">%1$d içerik yüklendi</string>
+
+    <string name="err_fields">Lütfen gerekli alanları doldurun</string>
+    <string name="err_load_title">Liste yüklenemedi</string>
+    <string name="err_generic">Bir sorun oluştu: %1$s</string>
+    <string name="err_empty_list">Bu listede oynatılabilir içerik bulunamadı.</string>
+    <string name="err_xtream_server">Sunucu bir Xtream servisi gibi yanıt vermedi. Adresi kontrol edin.</string>
+    <string name="err_xtream_auth">Giriş başarısız veya hesap aktif değil.</string>
+    <string name="err_code">Bu kod geçerli değil.</string>
+
+    <string name="hero_title">İzlemeye hazır.</string>
+    <string name="hero_counts">%1$d kanal · %2$d film · %3$d dizi</string>
+    <string name="expires">bitiş %1$s</string>
+    <string name="continue_watching">İzlemeye devam et</string>
+    <string name="home_hint">Favorilere eklemek için bir içeriğe uzun basın.</string>
+
+    <string name="search">Ara</string>
+    <string name="categories">Kategoriler</string>
+    <string name="all_categories">Tüm kategoriler</string>
+    <string name="empty_library">Henüz içerik yok. Ayarlar\'dan liste ekleyin.</string>
+    <string name="empty_section">Burada gösterilecek bir şey yok.</string>
+    <string name="fav_add">Favorilere ekle</string>
+    <string name="fav_remove">Favoriden çıkar</string>
+    <string name="guide">Yayın akışı</string>
+    <string name="guide_empty">Bu kanal için yayın akışı bilgisi yok.</string>
+
+    <string name="profiles">Profiller</string>
+    <string name="active">aktif</string>
+    <string name="kind_xtream">Xtream hesabı</string>
+    <string name="kind_m3u">M3U bağlantısı</string>
+    <string name="kind_file">Yerel dosya</string>
+    <string name="profile_use">Bu profili kullan</string>
+    <string name="profile_refresh">Listeyi yenile</string>
+    <string name="profile_delete">Sil</string>
+    <string name="delete_confirm">“%1$s” favorileri ve geçmişiyle birlikte silinsin mi?</string>
+    <string name="refresh_file">Yerel dosyalar yenilenemez. Dosyayı yeniden ekleyin.</string>
+
+    <string name="parental">Ebeveyn kilidi</string>
+    <string name="pin_set">PIN belirle</string>
+    <string name="pin_change">PIN değiştir</string>
+    <string name="pin_remove">PIN\'i kaldır</string>
+    <string name="pin_sub">Seçtiğiniz kategorileri PIN arkasına gizleyin</string>
+    <string name="pin_current">Mevcut PIN</string>
+    <string name="pin_new">Yeni PIN (en az 4 rakam)</string>
+    <string name="pin_wrong">PIN hatalı</string>
+    <string name="pin_short">En az 4 rakam girin</string>
+    <string name="locked_categories">Kilitli kategoriler</string>
+    <string name="locked_count">%1$d kategori kilitli</string>
+    <string name="unlock">Kilitli kategorileri göster</string>
+    <string name="lock_now">Kilitli kategorileri gizle</string>
+    <string name="unlock_sub">Uygulama kapanana kadar geçerlidir</string>
+    <string name="about">Hakkında</string>
+
+    <string name="prev_channel">‹ Kanal</string>
+    <string name="next_channel">Kanal ›</string>
+    <string name="aspect_fit">Sığdır</string>
+    <string name="aspect_fill">Doldur</string>
+    <string name="aspect_stretch">Uzat</string>
+    <string name="now_playing">Şimdi: %1$s</string>
+    <string name="resumed">Kaldığınız yerden devam ediliyor</string>
+    <string name="play_error">Bu yayın oynatılamadı. Bağlantınızı ve aboneliğinizi kontrol edin.</string>
+    <string name="retry">Tekrar dene</string>
+
+    <string name="multi_hint">Sesini duymak için bir ekranı seçin. Kanalı değiştirmek için tekrar seçin.</string>
+    <string name="multi_pick">+ Kanal seç</string>
+    <string name="multi_two">2 ekran</string>
+    <string name="multi_four">4 ekran</string>
+</resources>
