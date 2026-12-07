@@ -68,7 +68,8 @@ object Epg {
                         start = time(p.getAttributeValue(null, "start"))
                         stop = time(p.getAttributeValue(null, "stop"))
                     } else if (p.name == "title" && channel in ids && stop > from && start < to) {
-                        map.getOrPut(channel) { ArrayList() } += Program(start, stop, p.nextText().trim())
+                        val text = runCatching { p.nextText().trim() }.getOrDefault("")
+                        if (text.isNotEmpty()) map.getOrPut(channel) { ArrayList() } += Program(start, stop, text)
                         total++
                         channel = ""
                     }
