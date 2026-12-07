@@ -20,9 +20,12 @@ function Shell() {
   const [me, setMe] = useState(null);
   const [error, setError] = useState("");
 
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
+    setError("");
     api("/me").then(setMe).catch((e) => setError(e.message));
-  }, [api]);
+  }, [api, attempt]);
 
   return (
     <div className="shell">
@@ -38,7 +41,11 @@ function Shell() {
         <UserButton />
       </header>
       <main>
-        {error && <p className="notice error" data-testid="shell-error">{error}</p>}
+        {error && (
+          <p className="notice error" data-testid="shell-error">
+            {error} <button className="ghost" onClick={() => setAttempt(attempt + 1)} data-testid="shell-retry">Tekrar dene</button>
+          </p>
+        )}
         {!me && !error && <p className="muted" data-testid="shell-loading">Yükleniyor…</p>}
         {me && me.role !== "admin" && (
           <div className="notice" data-testid="no-access">

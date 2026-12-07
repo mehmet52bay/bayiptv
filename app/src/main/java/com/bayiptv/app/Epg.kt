@@ -41,7 +41,7 @@ object Epg {
         token = profile.id
         if (profile.epg.isBlank()) return
         val file = File(context.applicationContext.cacheDir, "epg_${profile.id}.tsv")
-        Bg.run({
+        Bg.slow({
             val ids = items.asSequence().filter { it.type == Item.LIVE && it.tvgId.isNotEmpty() }.mapTo(HashSet()) { it.tvgId.lowercase(Locale.ROOT) }
             val fresh = file.exists() && System.currentTimeMillis() - file.lastModified() < 6 * 3600_000L
             when {

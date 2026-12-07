@@ -3965,6 +3965,7 @@ string err_code_devices
 string err_code_disabled
 string err_code_expired
 string err_code_server
+string err_code_throttled
 string err_empty_list
 string err_fields
 string err_generic

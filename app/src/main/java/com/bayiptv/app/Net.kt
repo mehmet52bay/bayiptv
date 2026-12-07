@@ -62,7 +62,13 @@ object Bg {
     private val pool = Executors.newFixedThreadPool(3)
     private val main = Handler(Looper.getMainLooper())
 
-    fun <T> run(work: () -> T, done: (Result<T>) -> Unit) {
+    private val slowPool = Executors.newSingleThreadExecutor()
+
+    fun <T> run(work: () -> T, done: (Result<T>) -> Unit) = submit(pool, work, done)
+
+    fun <T> slow(work: () -> T, done: (Result<T>) -> Unit) = submit(slowPool, work, done)
+
+    private fun <T> submit(pool: java.util.concurrent.Executor, work: () -> T, done: (Result<T>) -> Unit) {
         pool.execute {
             val result = runCatching(work)
             main.post { done(result) }

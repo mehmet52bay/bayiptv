@@ -70,10 +70,26 @@ class LibraryScreen(private val act: MainActivity, private val section: String) 
         return root
     }
 
-    private fun apply() {
-        val list = base.filter { (group == null || it.group == group) && (query.isBlank() || it.name.contains(query, true)) }
+    private var seq = 0
+    private val delayed = Runnable {
+        val ticket = seq
+        val g = group
+        val q = query
+        Bg.run({ filter(g, q) }) { result -> if (ticket == seq) result.onSuccess(::showList) }
+    }
+
+    private fun filter(g: String?, q: String): List<Item> =
+        base.filter { (g == null || it.group == g) && (q.isBlank() || it.name.contains(q, true)) }
+
+    private fun showList(list: List<Item>) {
         adapter.items = list
         empty.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
+    }
+
+    private fun apply() {
+        seq++
+        empty.removeCallbacks(delayed)
+        if (base.size < 5000) showList(filter(group, query)) else empty.postDelayed(delayed, 250)
     }
 
     private fun pickCategory() {

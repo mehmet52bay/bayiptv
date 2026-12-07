@@ -109,4 +109,5 @@
     <string name="err_code_disabled">This code has been disabled by your provider.</string>
     <string name="err_code_devices">This code has reached its device limit.</string>
     <string name="err_code_server">The activation server could not be reached. Try again later.</string>
+    <string name="err_code_throttled">Too many attempts. Wait a minute and try again.</string>
 </resources>

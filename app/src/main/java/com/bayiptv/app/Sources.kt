@@ -88,6 +88,7 @@ object Sources {
                     "HTTP 423" -> R.string.err_code_disabled
                     "HTTP 409" -> R.string.err_code_devices
                     "HTTP 404" -> R.string.err_code
+                    "HTTP 429" -> R.string.err_code_throttled
                     else -> R.string.err_code_server
                 }
             )

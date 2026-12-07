@@ -49,3 +49,11 @@ P2: bulk code creation/export, per-code usage history, Chromecast, themes
 - Verified: subpath build served like Pages (/bayiptv/, 404 fallback) on another origin against preview backend: redirect to sign-in, ticket sign-in, codes, users, deep-link reload. Backend boots from requirements-selfhost.txt in a clean venv. Preview (base "/") unchanged.
 - NOT verified: real GitHub Pages deploy, Docker image build, user's own Clerk account/keys, own hosting. Emergent-managed login does not carry over to self-hosting.
 - User wants "bayiptv" in URL -> repo must be renamed to `bayiptv` (currently bayiptv-compose).
+
+## Fixed (2026-12, iteration 5) – code review findings
+- Panel freeze: Clerk e-mail lookup now runs in threadpool; failure -> 503 with retry button in panel.
+- EPG: loads run serially on a dedicated single thread (Bg.slow) -> no shared date-parser/cache race, and no longer blocks playlist/episode loading.
+- Search: libraries >= 5000 items filter in background with 250 ms debounce.
+- App shows "too many attempts" on HTTP 429.
+- Verified: Android build + 33 Robolectric tests (new large-library search test), panel_check.py all pass. Not verified: real device; forced Clerk outage (503 path not exercised).
+- Still open (low): in-memory throttle per process; panel list capped at 5000 codes / 100 events.

@@ -196,4 +196,30 @@ class AppSmokeTest {
             }
         }
     }
+
+    @Test
+    fun largeLibrarySearchFiltersInBackground() {
+        val store = seed()
+        val big = (1..6000).map { Item("Kanal $it", "http://example.com/live/u/p/$it.ts", "Genel") }
+        store.saveLibrary("p1", big)
+        ActivityScenario.launch(MainActivity::class.java).use { sc ->
+            idle()
+            sc.onActivity { act -> act.show(Item.LIVE) }
+            ShadowLooper.idleMainLooper(300, java.util.concurrent.TimeUnit.MILLISECONDS)
+            idle()
+            sc.onActivity { act ->
+                assertEquals(6000, findRecycler(root(act))!!.adapter!!.itemCount)
+                findEdit(root(act))!!.setText("Kanal 5999")
+            }
+            ShadowLooper.idleMainLooper(300, java.util.concurrent.TimeUnit.MILLISECONDS)
+            idle()
+            sc.onActivity { act -> assertEquals(1, findRecycler(root(act))!!.adapter!!.itemCount) }
+        }
+    }
+
+    private fun findEdit(view: View): android.widget.EditText? {
+        if (view is android.widget.EditText) return view
+        if (view is ViewGroup) for (i in 0 until view.childCount) findEdit(view.getChildAt(i))?.let { return it }
+        return null
+    }
 }

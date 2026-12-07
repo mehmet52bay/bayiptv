@@ -89,6 +89,7 @@
     <string name="err_code_disabled">Bu kod sağlayıcınız tarafından durdurulmuş.</string>
     <string name="err_code_expired">Bu kodun süresi dolmuş.</string>
     <string name="err_code_server">Aktivasyon sunucusuna ulaşılamadı. Daha sonra tekrar deneyin.</string>
+    <string name="err_code_throttled">Çok fazla deneme yapıldı. Bir dakika bekleyip tekrar deneyin.</string>
     <string name="err_empty_list">Bu listede oynatılabilir içerik bulunamadı.</string>
     <string name="err_fields">Lütfen gerekli alanları doldurun</string>
     <string name="err_generic">Bir sorun oluştu: %1$s</string>

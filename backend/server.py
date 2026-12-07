@@ -14,6 +14,7 @@ from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field, model_validator
 from pymongo import ReturnDocument
+from starlette.concurrency import run_in_threadpool
 from starlette.middleware.cors import CORSMiddleware
 
 load_dotenv(Path(__file__).parent / ".env")
@@ -65,7 +66,10 @@ async def current_member(user: dict = Depends(require_user)) -> dict:
     member = await db.users.find_one({"user_id": uid}, {"_id": 0})
     if member is None or not member.get("role"):
         admins = {e.strip().lower() for e in os.environ.get("ADMIN_EMAIL", "").split(",") if e.strip()}
-        emails = _clerk_emails(uid)
+        try:
+            emails = await run_in_threadpool(_clerk_emails, uid)
+        except requests.RequestException:
+            raise HTTPException(status_code=503, detail="Giriş servisine ulaşılamadı. Biraz sonra tekrar deneyin.")
         is_admin = any(e["email_address"].lower() in admins and (e.get("verification") or {}).get("status") == "verified" for e in emails)
         role = "admin" if is_admin else DEFAULT_ROLE
         email = emails[0]["email_address"] if emails else ""

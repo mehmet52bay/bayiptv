@@ -109,4 +109,5 @@
     <string name="err_code_disabled">Bu kod sağlayıcınız tarafından durdurulmuş.</string>
     <string name="err_code_devices">Bu kod cihaz sınırına ulaşmış.</string>
     <string name="err_code_server">Aktivasyon sunucusuna ulaşılamadı. Daha sonra tekrar deneyin.</string>
+    <string name="err_code_throttled">Çok fazla deneme yapıldı. Bir dakika bekleyip tekrar deneyin.</string>
 </resources>
