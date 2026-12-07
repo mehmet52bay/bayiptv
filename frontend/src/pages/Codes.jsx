@@ -1,10 +1,20 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Copy, Pencil, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { Copy, History, Pencil, Plus, RotateCcw, Trash2, TriangleAlert } from "lucide-react";
 import { BACKEND_URL, useApi } from "@/api";
 import CodeForm from "@/components/CodeForm";
+import UsageModal from "@/components/UsageModal";
 
 const pretty = (code) => `${code.slice(0, 4)}-${code.slice(4)}`;
 const today = () => new Date().toISOString().slice(0, 10);
+
+function ago(iso) {
+  if (!iso) return null;
+  const min = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+  if (min < 1) return "az önce";
+  if (min < 60) return `${min} dk önce`;
+  if (min < 1440) return `${Math.floor(min / 60)} sa önce`;
+  return `${Math.floor(min / 1440)} gün önce`;
+}
 
 function status(c) {
   if (!c.active) return ["Durduruldu", "off"];
@@ -25,6 +35,7 @@ export default function Codes() {
   const [codes, setCodes] = useState(null);
   const [query, setQuery] = useState("");
   const [editing, setEditing] = useState(null);
+  const [usageId, setUsageId] = useState(null);
   const [message, setMessage] = useState("");
   const activationUrl = `${BACKEND_URL}/api/activate`;
 
@@ -72,7 +83,7 @@ export default function Codes() {
         <div className="table-wrap">
           <table data-testid="codes-table">
             <thead>
-              <tr><th>Kod</th><th>Müşteri notu</th><th>Liste</th><th>Bitiş</th><th>Cihaz</th><th>Durum</th><th /></tr>
+              <tr><th>Kod</th><th>Müşteri notu</th><th>Liste</th><th>Bitiş</th><th>Cihaz</th><th>Son kullanım</th><th>Durum</th><th /></tr>
             </thead>
             <tbody>
               {shown.map((c) => {
@@ -96,6 +107,12 @@ export default function Codes() {
                       )}
                     </td>
                     <td>
+                      <button className="link" onClick={() => setUsageId(c.id)} title="Kullanım geçmişi" data-testid={`code-usage-${c.code}`}>
+                        <History size={14} /> {ago(c.last_used_at) || "Hiç kullanılmadı"}
+                        {c.blocked_count > 0 && <span className="warn" title={`${c.blocked_count} giriş denemesi cihaz sınırı nedeniyle reddedildi`} data-testid={`code-blocked-${c.code}`}><TriangleAlert size={13} /> {c.blocked_count}</span>}
+                      </button>
+                    </td>
+                    <td>
                       <button className={`status ${tone}`} onClick={() => act(() => api(`/codes/${c.id}/active`, { method: "PATCH", body: { active: !c.active } }))} title={c.active ? "Durdur" : "Yeniden aç"} data-testid={`code-toggle-${c.code}`}>
                         {label}
                       </button>
@@ -110,6 +127,10 @@ export default function Codes() {
             </tbody>
           </table>
         </div>
+      )}
+
+      {usageId && codes?.some((c) => c.id === usageId) && (
+        <UsageModal code={codes.find((c) => c.id === usageId)} onClose={() => setUsageId(null)} />
       )}
 
       {editing && (

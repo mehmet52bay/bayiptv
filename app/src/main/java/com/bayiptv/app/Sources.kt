@@ -79,7 +79,8 @@ object Sources {
     private fun resolve(code: String, device: String): Profile {
         val base = BuildConfig.ACTIVATION_URL
         if (!base.startsWith("https://")) throw UserError(R.string.code_not_configured)
-        val link = base + (if ('?' in base) "&" else "?") + "code=" + Net.enc(code) + "&device=" + Net.enc(device)
+        val link = base + (if ('?' in base) "&" else "?") + "code=" + Net.enc(code) + "&device=" + Net.enc(device) +
+            "&model=" + Net.enc("${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}".trim())
         val o = runCatching { JSONObject(Net.text(link, 64 * 1024)) }.getOrElse { e ->
             throw UserError(
                 when (e.message) {

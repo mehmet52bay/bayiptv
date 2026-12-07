@@ -34,3 +34,10 @@ P2: Chromecast, external player, downloadable subtitles, recordings, themes
 ## Backlog
 P1: publish panel, set GitHub variable BAYIPTV_ACTIVATION_URL=<live url>/api/activate; catch-up/timeshift; channel preview
 P2: bulk code creation/export, per-code usage history, Chromecast, themes
+
+## Added (2026-12, iteration 3) – code usage history
+- Backend: each /api/activate call is logged in `code_events` (ok / device_limit / expired / disabled, device id, model, IP; TTL 180 days). Codes carry last_used_at, blocked_count, last_blocked_at; devices carry model, ip, count. `GET /api/codes/{id}/usage` (admin) returns last 100 events. Reset devices also clears blocked counter.
+- Panel: "Son kullanım" column with warning badge for rejected attempts; usage modal (devices + recent events).
+- Android: sends `&model=` (manufacturer + model) with activation.
+- Verified: backend/tests/panel_check.py (34 checks, cleans up after itself, leaves test users as member); UI by screenshot; Android build + 32 tests. Real user mehmet52bay@gmail.com signed in on preview and is admin.
+- Note: panel_check.py makes >20 activate calls per two runs -> wait 60s between runs (throttle).
